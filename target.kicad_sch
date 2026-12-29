@@ -7,7 +7,7 @@
 	(title_block
 		(title "Robot service probe - Target interface")
 		(date "2026-12-29")
-		(rev "0.1")
+		(rev "0.2")
 		(comment 1 "Board A. USE J1 OR J2, NOT BOTH. 3.3 V targets only.")
 	)
 	(lib_symbols
@@ -693,6 +693,135 @@
 					(at 0 0 90)
 					(length 2.54)
 					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Connector_Generic:Conn_01x01"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x01"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_01x01_1_1"
+				(rectangle
+					(start -1.27 1.27)
+					(end 1.27 -1.27)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3494,7 +3623,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Connector_Molex:Molex_Micro-Fit_3.0_43045-1600_2x08_P3.00mm_Horizontal"
+			(property "Footprint" "service_probe:MicroFit_43045-1600_BoardEdge"
 				(at 0 0 0)
 				(hide yes)
 				(effects
@@ -3915,6 +4044,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "8e79ba55-4d6b-51e0-9482-4ba2b27ed63f")
+	)
+	(junction
+		(at 363.22 142.24)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "cbe05474-939e-5fb7-bfcc-7ad1d26daddd")
 	)
 	(wire
 		(pts
@@ -4861,6 +4996,39 @@
 			(type default)
 		)
 		(uuid "0250045a-0fb0-5d54-a85c-7af2568d342f")
+	)
+	(wire
+		(pts
+			(xy 345.44 142.24)
+			(xy 381 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3872a6b8-de98-5b28-ace6-733b80eadb70")
+	)
+	(wire
+		(pts
+			(xy 363.22 142.24)
+			(xy 363.22 143.51)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2b80b3bf-c91b-5327-9295-e87f715fc360")
+	)
+	(wire
+		(pts
+			(xy 381 142.24)
+			(xy 381 143.51)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1973575a-e98f-5ddb-8e56-891b7714190b")
 	)
 	(wire
 		(pts
@@ -9349,7 +9517,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_Molex:Molex_Micro-Fit_3.0_43045-1600_2x08_P3.00mm_Horizontal"
+		(property "Footprint" "service_probe:MicroFit_43045-1600_BoardEdge"
 			(at 317.5 119.38 0)
 			(hide yes)
 			(effects
@@ -9669,14 +9837,405 @@
 	)
 	(text "Contact names P1, P2, 1 to 14: see\ndocs/j1-harness.md. All neighbours of\nVIN (pin 1) are ground pins."
 		(exclude_from_sim no)
-		(at 340.36 129.54 0)
+		(at 340.36 127 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left top)
 		)
-		(uuid "de9f730b-ba80-5c1a-ba07-92980c1149f0")
+		(uuid "cfe5eeb7-f6d4-5f8b-8ade-9b643dc541a5")
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x01")
+		(at 340.36 142.24 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "1a2c6c85-e532-5ecb-93c5-730fd2f81afc")
+		(property "Reference" "J5"
+			(at 339.09 138.049 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "SHELL"
+			(at 339.09 139.827 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm"
+			(at 340.36 142.24 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 340.36 142.24 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 340.36 142.24 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4affc632-9d86-57f0-931d-359c7e5cb9f9")
+		)
+		(instances
+			(project "robot-service-probe"
+				(path "/a3a59313-9564-5579-8021-6bad5b20755f/40e2bc01-3247-5364-9cdf-247dd4407d6b"
+					(reference "J5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "SHELL"
+		(at 347.98 142.24 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "825c9559-7b67-52c4-bbb3-d2dcd0358bd7")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 363.22 151.13 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "54069b98-1c1f-5439-b718-113c9dd4f36c")
+		(property "Reference" "#PWR426"
+			(at 363.22 151.13 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 363.22 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 363.22 151.13 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 363.22 151.13 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
+			(at 363.22 151.13 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c1b1e4af-5eba-5dfe-ac6d-bf0a90f51b06")
+		)
+		(instances
+			(project "robot-service-probe"
+				(path "/a3a59313-9564-5579-8021-6bad5b20755f/40e2bc01-3247-5364-9cdf-247dd4407d6b"
+					(reference "#PWR426")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 381 151.13 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c84eda11-dde6-575e-8d9c-18391bf2ffc6")
+		(property "Reference" "#PWR427"
+			(at 381 151.13 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 381 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 381 151.13 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 381 151.13 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
+			(at 381 151.13 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "392543bb-9a27-568b-9382-293959940786")
+		)
+		(instances
+			(project "robot-service-probe"
+				(path "/a3a59313-9564-5579-8021-6bad5b20755f/40e2bc01-3247-5364-9cdf-247dd4407d6b"
+					(reference "#PWR427")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 363.22 147.32 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "712feef3-f727-5d6f-ab6b-a4232e3b8dd7")
+		(property "Reference" "R44"
+			(at 365.379 146.304 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1M"
+			(at 365.379 148.336 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+			(at 363.22 147.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 363.22 147.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 363.22 147.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b858369c-e57f-5a12-9130-f1c2778dee24")
+		)
+		(pin "2"
+			(uuid "3ef9043c-2650-5ed5-8666-8eac8b67a993")
+		)
+		(instances
+			(project "robot-service-probe"
+				(path "/a3a59313-9564-5579-8021-6bad5b20755f/40e2bc01-3247-5364-9cdf-247dd4407d6b"
+					(reference "R44")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 381 147.32 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "444ac578-88ea-539a-a795-8351bf83b035")
+		(property "Reference" "C41"
+			(at 384.175 145.415 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4.7n"
+			(at 384.175 147.447 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+			(at 381 147.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 381 147.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 381 147.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 381 147.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC1206KKX7RCBB472"
+			(at 381 147.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C107198"
+			(at 381 147.32 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Rating" "1 kV"
+			(at 384.175 149.479 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "1"
+			(uuid "b844913b-2997-514a-9743-6e50ebd254b1")
+		)
+		(pin "2"
+			(uuid "aa1bd26c-0dd3-5139-a2bc-099be277d288")
+		)
+		(instances
+			(project "robot-service-probe"
+				(path "/a3a59313-9564-5579-8021-6bad5b20755f/40e2bc01-3247-5364-9cdf-247dd4407d6b"
+					(reference "C41")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "J5: wire from the metal shell of the PT plug"
+		(exclude_from_sim no)
+		(at 332.74 157.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "36f4b01d-711f-5954-8231-45b941d6b504")
 	)
 	(rectangle
 		(start 246.38 165.1)
@@ -9853,8 +10412,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "c5715a7d-1ef1-5d43-b50e-c2412e2e95ce")
-		(property "Reference" "#FLG426"
+		(uuid "b1febf46-8a92-58bb-b628-a49802e4c8ab")
+		(property "Reference" "#FLG428"
 			(at 276.86 177.8 0)
 			(hide yes)
 			(effects
@@ -9899,12 +10458,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "bd573695-13d6-5311-a233-dee6135ff1fd")
+			(uuid "40777708-0460-57d2-a044-cd1fd56263c0")
 		)
 		(instances
 			(project "robot-service-probe"
 				(path "/a3a59313-9564-5579-8021-6bad5b20755f/40e2bc01-3247-5364-9cdf-247dd4407d6b"
-					(reference "#FLG426")
+					(reference "#FLG428")
 					(unit 1)
 				)
 			)
@@ -9986,8 +10545,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "c84eda11-dde6-575e-8d9c-18391bf2ffc6")
-		(property "Reference" "#PWR427"
+		(uuid "f724e61d-c6a0-5484-9a4e-e6b3587898bc")
+		(property "Reference" "#PWR429"
 			(at 309.88 215.9 0)
 			(hide yes)
 			(effects
@@ -10032,12 +10591,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "392543bb-9a27-568b-9382-293959940786")
+			(uuid "be0b0aa1-c51c-59b0-b16b-0f0df75f7d91")
 		)
 		(instances
 			(project "robot-service-probe"
 				(path "/a3a59313-9564-5579-8021-6bad5b20755f/40e2bc01-3247-5364-9cdf-247dd4407d6b"
-					(reference "#PWR427")
+					(reference "#PWR429")
 					(unit 1)
 				)
 			)
@@ -10650,8 +11209,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "808d76cc-c9af-5172-9531-b13b5d7934d2")
-		(property "Reference" "#PWR428"
+		(uuid "cc972e12-01ce-5fa6-b58c-80f228c1ddb8")
+		(property "Reference" "#PWR430"
 			(at 111.76 259.08 0)
 			(hide yes)
 			(effects
@@ -10696,12 +11255,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "35ea4b31-f6a8-5188-8ebe-b9bc8d7e86a0")
+			(uuid "04997f18-536b-5c9b-83f6-6b3a710265c8")
 		)
 		(instances
 			(project "robot-service-probe"
 				(path "/a3a59313-9564-5579-8021-6bad5b20755f/40e2bc01-3247-5364-9cdf-247dd4407d6b"
-					(reference "#PWR428")
+					(reference "#PWR430")
 					(unit 1)
 				)
 			)

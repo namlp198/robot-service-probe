@@ -14,7 +14,7 @@ from ksch import Library, Sheet, Str, dump, num, uid, G
 
 ROOT = Path(__file__).resolve().parent.parent
 PROJECT = "robot-service-probe"
-REV, DATE = "0.1", "2026-12-29"
+REV, DATE = "0.2", "2026-12-29"
 LIB = "service_probe"
 
 # value -> (footprint, manufacturer, MPN, LCSC, rating shown on the sheet)
@@ -152,7 +152,7 @@ def power_sheet(s):
     s.wire((115, 24), (152, 24))
     s.label("5V_BUCK", (118, 24))
     s.wire((110, 24), (110, 29), (111, 29))
-    s.r("R5", "100k", 112.5, 29, 90)
+    s.r("R5", "100k", 112.5, 29, 90, fp=R0603)
     s.wire((114, 29), (121, 29))
     s.label("BUCK_RAMP", (116, 29))
     s.c("C10", "3.3n", 122.5, 29, 90, rating="50 V")
@@ -481,7 +481,7 @@ def target_sheet(s):
 
     s.frame(97, 34, 157, 63, "J1: SERVICE PORT (HARNESS TO PT06E-14-19P)")
     s.part(f"{LIB}:ServicePort_J1", "J1", "43045-1600", 125, 47,
-           fp="Connector_Molex:Molex_Micro-Fit_3.0_43045-1600_2x08_P3.00mm_Horizontal",
+           fp=f"{LIB}:{gen_library.J1_FP}",
            fields=mpn("Molex", "43045-1600", "C277731"))
     s.wire((118, 40), (112, 40))
     s.port("VIN", (112, 40), 180, "output")
@@ -498,7 +498,18 @@ def target_sheet(s):
         s.wire((118, y), (116, y))
     s.gnd((116, 57))
     s.text("USE J1 OR J2, NOT BOTH\n3.3 V TARGET ONLY\nDISABLE MOTOR POWER\nBEFORE DEBUG", (134, 41), 1.8, True)
-    s.text("Contact names P1, P2, 1 to 14: see\ndocs/j1-harness.md. All neighbours of\nVIN (pin 1) are ground pins.", (134, 51))
+    s.text("Contact names P1, P2, 1 to 14: see\ndocs/j1-harness.md. All neighbours of\nVIN (pin 1) are ground pins.", (134, 50))
+    # Shell of the PT plug: 1 kV capacitor for ESD, 1 Mohm bleeds the static charge.
+    s.part("Connector_Generic:Conn_01x01", "J5", "SHELL", 134, 56, 180,
+           fp="Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm", in_bom=False)
+    s.wire((136, 56), (150, 56))
+    s.label("SHELL", (137, 56))
+    for x in (143, 150):
+        s.wire((x, 56), (x, 56.5))
+        s.gnd((x, 59.5))
+    s.r("R44", "1M", 143, 58, fp="Resistor_SMD:R_1206_3216Metric")
+    s.c("C41", "4.7n", 150, 58, fp=C1206, rating="1 kV", fields=mpn("Yageo", "CC1206KKX7RCBB472", "C107198"))
+    s.text("J5: wire from the metal shell of the PT plug", (131, 62))
 
     s.frame(97, 65, 157, 89, "J2: STDC14, BENCH USE ONLY (POWER FROM USB-C)")
     s.part("Connector:Conn_ST_STDC14", "J2", "FTSH-107-01-L-DV-K", 122, 78,
@@ -655,7 +666,7 @@ def can_sheet(s):
 def usb_sheet(s):
     s.frame(5, 6, 66, 44, "USB-C: BENCH POWER AND ESP32 RECOVERY")
     s.part("Connector:USB_C_Receptacle_USB2.0_16P", "J4", "TYPE-C-31-M-12", 17, 25,
-           fp="Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+           fp=f"{LIB}:{gen_library.J4_FP}",
            fields=mpn("Korean Hroparts Elec", "TYPE-C-31-M-12", "C165948",
                       "https://www.lcsc.com/datasheet/C165948.pdf"))
     s.wire((23, 19), (28, 19))

@@ -88,3 +88,5 @@ Cả ba đều không có tài liệu nào cho thấy chân GND tiếp xúc trư
 | Q1, Q2 | ZXMP10A18GTA | IRFR5410TRPBF | Datasheet cũ ghi "not recommended for new design", chỉ còn 12 con |
 | Y1 | X322540MPB4SI, 15 pF | X322540MMB4SI, 10 pF | Loại 15 pF cần gm khoảng 3.3 mA/V, MCP2518FD chỉ bảo đảm 2.04 mA/V |
 | Q3 | Datasheet Diodes | Datasheet R+O | C7420339 là hàng R+O, không phải Diodes |
+| R5 | 0402 (thêm sau Cổng 2) | 0603 | Chịu tới khoảng 55 V khi VIN = 60 V; 0402 chỉ định mức 50 V |
+| J5, R44, C41 | Chưa có | Pad hàn dây, 1 MΩ, CC1206KKX7RCBB472 (C107198) | Nối vỏ PT với GND, duyệt ở Cổng 2 |

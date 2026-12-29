@@ -1,10 +1,10 @@
-# Dây nối J1: vỏ máy → board
+# Dây nối J1: đầu cắm PT → board
 
-J1 thật nằm trên vỏ máy (Amphenol PT, MIL-DTL-26482, cỡ 14-19). Trên board là header Molex Micro-Fit 43045-1600, 16 chân. Bảng này nối hai đầu dây.
+Đầu cắm phía máy là Amphenol PT06E-14-19P(SR), MIL-DTL-26482, cỡ 14-19. Đây là loại **lắp trên cáp**, nên máy có một đoạn cáp ngắn ra khỏi vỏ. Trên board là header Molex Micro-Fit 43045-1600, 16 chân. Bảng này nối hai đầu dây.
 
 Phía robot là **tiếp điểm cái** (PT02E-14-19S), phía máy là **đực** (PT06E-14-19P(SR)), để phía robot không hở chân có điện.
 
-**Đề xuất, chưa duyệt.** Cột "Chữ PT" còn phải khớp với board B; chốt ở Cổng 2.
+Đã duyệt ở Cổng 2. Board B phải dùng đúng cột "Chữ PT".
 
 | Tiếp điểm (đề bài) | Tín hiệu | Chữ PT | Chân Micro-Fit |
 |---|---|---|---|
@@ -25,6 +25,7 @@ Phía robot là **tiếp điểm cái** (PT02E-14-19S), phía máy là **đực*
 | 13 | VTREF | A | 12 |
 | 14 | PLUG_DET (GND trong máy) | K | 10 |
 | - | Để trống, không cắm tiếp điểm | C, E, R | - |
+| - | SHELL: vỏ kim loại hoặc lưới chống nhiễu của cáp | vỏ | J5 (pad hàn dây) |
 
 ## Lý do sắp xếp
 
@@ -35,9 +36,14 @@ Phía robot là **tiếp điểm cái** (PT02E-14-19S), phía máy là **đực*
 
 Vị trí chữ lấy từ hình mặt cắm trong catalog Amphenol PT. Trước khi làm dây phải đối chiếu với chữ khắc trên connector thật.
 
+## Vỏ kim loại
+
+J5 nối vỏ PT với GND qua R44 (1 MΩ, 1206) song song C41 (4.7 nF, 1 kV, 1206). R44 xả tĩnh điện chậm, C41 dẫn xung ESD và nhiễu cao tần. Không có dòng một chiều đáng kể giữa vỏ robot và GND.
+
+Ước tính với xung ESD 8 kV (tụ 150 pF): điện áp trên C41 khoảng 250 V, thấp hơn 1 kV.
+
 ## Còn mở
 
-- **Vỏ kim loại của PT:** chưa nối vào GND. Có thể nối thẳng, qua RC, hoặc để hở.
 - **Không có chân GND tiếp xúc trước.** Cắm nóng dựa vào khởi động mềm và ESD.
 - Sau khi rút, chân VIN phía máy (đực) còn điện áp tụ trong thời gian ngắn.
 - Bản vẽ và cách đánh số chân 1 của Molex: `CHƯA XÁC MINH`.

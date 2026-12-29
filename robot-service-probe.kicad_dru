@@ -1,0 +1,10 @@
+(version 1)
+# 60 V nets keep 0.6 mm (IPC-2221, uncoated external conductors, 51-100 V).
+# Two pairs only see a low voltage between them, and their parts are smaller than 0.6 mm:
+# BUCK_BST rides about 5 V above BUCK_SW, and D2 holds PGATE within 13 V of VIN_MID.
+(rule buck_boot_5V
+  (condition "A.NetName == '/Power/BUCK_BST' && B.NetName == '/Power/BUCK_SW'")
+  (constraint clearance (min 0.2mm)))
+(rule gate_13V
+  (condition "A.NetName == '/Power/PGATE' && B.NetName == '/Power/VIN_MID'")
+  (constraint clearance (min 0.2mm)))

@@ -7,7 +7,7 @@
 	(title_block
 		(title "Robot service probe - ESP32")
 		(date "2026-12-29")
-		(rev "0.1")
+		(rev "0.2")
 		(comment 1 "Board A. USE J1 OR J2, NOT BOTH. 3.3 V targets only.")
 	)
 	(lib_symbols

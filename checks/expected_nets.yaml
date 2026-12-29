@@ -179,6 +179,9 @@ nets:
   VTREF: [U6.5, J1.12, J2.3, D5.4, TP4.1]
   BOOT0_SW: [U5.12]
   T_BOOT0: [J3.1, D5.5]
+
+  # Metal shell of the PT plug: wire pad J5, RC to GND (gate 2 decision)
+  SHELL: [J5.1]
   GNDDETECT: [J2.11, TP12.1]
 
   # --- hardware enable (2.3) ---
@@ -297,6 +300,8 @@ two_pin:
   R34: ["60.4", TERM_MID, TERM_L]
   JP4: [TERM, TERM_L, CANL]
   C39: [4.7n, TERM_MID, GND]
+  C41: [4.7n, SHELL, GND]
+  R44: [1M, SHELL, GND]
   # USB and user interface
   R35: [5.1k, USB_CC1, GND]
   R36: [5.1k, USB_CC2, GND]

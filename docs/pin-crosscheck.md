@@ -277,7 +277,7 @@ Nguồn: TDK ACT45B (windings 1-4 and 2-3), tr. 3. Footprint: `service_probe:CMC
 
 ## J1: 43045-1600
 
-Nguồn: Molex 43045-1600, drawing not obtained (CHƯA XÁC MINH), tr. -. Footprint: `Connector_Molex:Molex_Micro-Fit_3.0_43045-1600_2x08_P3.00mm_Horizontal`
+Nguồn: Molex 43045-1600, drawing not obtained (CHƯA XÁC MINH), tr. -. Footprint: `service_probe:MicroFit_43045-1600_BoardEdge`
 
 | Chân | Datasheet | Symbol | Pad | |
 |---|---|---|---|---|
@@ -321,7 +321,7 @@ Nguồn: ST UM2408 STDC14 table and brief 2.2; Samtec FTSH land pattern not obta
 
 ## J4: TYPE-C-31-M-12
 
-Nguồn: HRO TYPE-C-31-M-12, tr. 1. Footprint: `Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12`
+Nguồn: HRO TYPE-C-31-M-12, tr. 1. Footprint: `service_probe:USB_C_Receptacle_HRO_BoardEdge`
 
 | Chân | Datasheet | Symbol | Pad | |
 |---|---|---|---|---|

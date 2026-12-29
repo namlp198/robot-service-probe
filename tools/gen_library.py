@@ -1,14 +1,17 @@
-"""Write lib/service_probe.kicad_sym and the ACT45B footprint.
+"""Write lib/service_probe.kicad_sym and the project footprints.
 
 Only parts that the KiCad 10 libraries do not have are drawn here. Pin numbers come
 from the datasheets listed in docs/pin-crosscheck.md.
 """
 from pathlib import Path
 
-from ksch import Library, Str, child, children, dump, num
+from ksch import Library, Str, child, children, dump, num, parse
 
 LIB = Path(__file__).resolve().parent.parent / "lib"
 G = 2.54
+FOOTPRINTS = Path(r"C:\Program Files\KiCad\10.0\share\kicad\footprints")
+J1_FP = "MicroFit_43045-1600_BoardEdge"
+J4_FP = "USB_C_Receptacle_HRO_BoardEdge"
 
 
 def font(hide=False, just=None):
@@ -101,7 +104,7 @@ def build():
                    ("14", "12 NRST", -2), ("12", "13 VTREF", -3), ("10", "14 PLUG_DET", -4),
                    ("9", "P2 GND", -5), ("2", "3 GND", -6), ("4", "6 GND", -7), ("7", "8 GND", -8),
                    ("15", "10 GND", -9))],
-               "Connector_Molex:Molex_Micro-Fit_3.0_43045-1600_2x08_P3.00mm_Horizontal",
+               f"service_probe:{J1_FP}",
                "https://www.molex.com/en-us/products/part-detail/430451600",
                "Service port harness header. Pin number = Micro-Fit pin, name = contact in the brief"),
         renamed(stock, "Interface_CAN_LIN:MCP2517FD-xSL", "MCP2518FD-SL",
@@ -147,6 +150,38 @@ def build():
                  rect("2.25", "1.6", "F.Fab", "0.1"), rect("3.2", "1.95", "F.CrtYd", "0.05")] + pads
     (LIB / "service_probe.pretty" / "CMC_TDK_ACT45B.kicad_mod").write_text(
         dump(footprint) + "\n", encoding="utf-8", newline="\n")
+
+    trim_silk("Connector_Molex", "Molex_Micro-Fit_3.0_43045-1600_2x08_P3.00mm_Horizontal", J1_FP, "min", -7.7)
+    trim_silk("Connector_USB", "USB_C_Receptacle_HRO_TYPE-C-31-M-12", J4_FP, "max", 2.9)
+
+
+def trim_silk(lib, source, name, keep, limit):
+    """Copy a KiCad footprint and cut the silk screen that would lie beyond the board edge.
+
+    The connector body overhangs the edge. Pads, holes, courtyard and Fab layer are unchanged.
+    """
+    tree = parse((FOOTPRINTS / f"{lib}.pretty" / f"{source}.kicad_mod").read_text(encoding="utf-8"))
+    out = []
+    for item in tree:
+        if isinstance(item, list) and item[0] == "fp_line" and "F.SilkS" in item_layer(item):
+            start, end = (next(k for k in item if isinstance(k, list) and k[0] == n) for n in ("start", "end"))
+            (x1, y1), (x2, y2) = ((float(k[1]), float(k[2])) for k in (start, end))
+            inside = (lambda y: y >= limit) if keep == "min" else (lambda y: y <= limit)
+            if not inside(y1) and not inside(y2):
+                continue
+            if not (inside(y1) and inside(y2)):
+                x = x1 + (x2 - x1) * (limit - y1) / (y2 - y1)
+                cut = start if not inside(y1) else end
+                cut[1:3] = [f"{x:g}", f"{limit:g}"]
+        if isinstance(item, list) and item[0] == "descr":
+            item[1] = Str(f"KiCad footprint {source}, silk screen cut at the board edge")
+        out.append(item)
+    out[1] = Str(name)
+    (LIB / "service_probe.pretty" / f"{name}.kicad_mod").write_text(dump(out) + "\n", encoding="utf-8", newline="\n")
+
+
+def item_layer(item):
+    return next((k[1] for k in item if isinstance(k, list) and k[0] == "layer"), "")
 
 
 if __name__ == "__main__":
