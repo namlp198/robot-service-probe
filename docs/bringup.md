@@ -44,7 +44,7 @@ Cấp vào J1: chân 1 là `VIN`, chân 9 là GND. Bắt đầu ở 12 V, giới
 
 1. Cắm nóng ở 24 V, rồi 48 V, dây dài như dây thật. Đo `VIN_F` bằng máy hiện sóng: đỉnh phải dưới 90 V (giới hạn linh kiện 100 V).
 2. Dòng nạp tính được: 0.19 A ở 24 V, 0.39 A ở 48 V.
-3. Rút ra thì **chờ ít nhất 2 giây** rồi mới cắm lại. Mạch hạn dòng cần khoảng 1 giây để sẵn sàng.
+3. Rút ra thì **chờ ít nhất 5 giây** rồi mới cắm lại. Mạch hạn dòng cần tới 2.6 giây để sẵn sàng ([calculations.md](calculations.md) mục 7). Đo thêm dòng khi cắm lại sau 1 giây và sau 5 giây.
 4. Ngược cực: đảo dây ở 12 V, giới hạn 0.1 A. Dòng phải gần 0, `+5V` bằng 0.
 5. Cắm cả VIN 24 V và USB. Rút từng nguồn: `+3V3` không được tụt làm ESP32 reset. Rút VIN rồi, `VIN_F` phải về 0 V.
 

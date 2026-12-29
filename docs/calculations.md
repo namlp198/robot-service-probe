@@ -77,6 +77,7 @@ C1 1 µF giữa cổng và nguồn, C2 22 nF giữa cổng và máng, R1 100 kΩ
 
 - Vùng an toàn (SOA) đọc từ đồ thị: khoảng 2 A ở 48 V trong 10 ms, tức 96 W. Dùng tới 26 W. Đồ thị cho vỏ ở 25 °C.
 - Cắm nóng 60 V chỉ đẩy VGS lên 1.29 V, dưới ngưỡng nhỏ nhất 2 V, nên Q2 không bật nhầm.
+- **Cắm lại phải chờ 5 giây.** Khi rút, `VIN_P` giữ cổng Q2 mở và chỉ xả qua R1, R2, R3. Trường hợp xấu nhất: sau 2 giây VGS còn 2.8 V, xuống dưới 2 V sau 2.6 giây, sau 5 giây còn 0.6 V. Cắm lại sớm hơn thì không có hạn dòng; cầu chì không đứt (mục 4), nhưng tiếp điểm mòn và nguồn 24 V có thể sụt.
 
 ## 8. Cắm nóng USB
 

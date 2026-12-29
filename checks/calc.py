@@ -4,6 +4,7 @@
 Inputs are datasheet values; sources are listed in docs/parts.md.
 Run: python checks/calc.py     Exit code 1 if any requirement check fails.
 """
+import math
 import sys
 
 fails = []
@@ -149,6 +150,15 @@ for vin in (9, 24, 48, 60):
         check(f"inrush at {vin} V", ipk < 0.6, f"{ipk:.2f} A < 0.6 A")
         # Datasheet figure 8, read from the plot: about 2 A at 48 V for a 10 ms pulse, 25 C case.
         check(f"SOA at {vin} V", ppk < 0.5 * 2 * 48 and width < 10e-3, f"{ppk:.0f} W < 48 W (half of the curve)")
+# After unplugging, Q2 stays on and VIN_P holds its gate, so the limiter re-arms only when VIN_P is low.
+# Below the UVLO level the buck is off: R1 in parallel with R2 + R3 is the only load. Capacitors at +20 %.
+r_hold = 1 / (1 / R1 + 1 / ((RU1 + RU2) * 1e3))
+c_hold = 1.2 * (COUT_IN + C1)
+v_off = 1.4 * (1 + RU1 / RU2)
+left = {t: v_off * math.exp(-t / (r_hold * c_hold)) for t in (2, 5)}
+print(f"  Re-plug: VGS still {left[2]:.1f} V after 2 s, {left[5]:.1f} V after 5 s; "
+      f"{VTH_MIN:.0f} V reached after {r_hold * c_hold * math.log(v_off / VTH_MIN):.1f} s")
+check("limiter ready again after 5 s", left[5] < 0.5 * VTH_MIN, f"{left[5]:.2f} V < {0.5 * VTH_MIN:.0f} V")
 print(f"  Steady VGS: {min(12.7, 9):.0f} V at 9 V, 12.7 V max from 13 V up (limit 20 V)")
 
 print("8. USB hot plug, 5.25 V source, 1 m cable")

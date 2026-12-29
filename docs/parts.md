@@ -12,17 +12,17 @@
 | Buck 3.3 V | AP63203WU-7 | 3.8–32 V, 2 A, ngõ ra 3.3 V cố định (tr. 1, 5) | C780769 / 646 / 1.27 | [Diodes](https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf) |
 | Chọn nguồn 5 V / USB | TPS2116DRLR | 2.5 A, chặn dòng ngược, ưu tiên VIN1 (tr. 1, 6). Chịu tối đa 6 V | C3235557 / 21207 / 0.38 | [TI](https://www.ti.com/lit/ds/symlink/tps2116.pdf) |
 | Cầu chì | 045201.5MRL | 1.5 A chậm, 125 V DC, cắt 50 A | C151122 / 4777 / 0.33 | [Littelfuse, bản RS](https://docs.rs-online.com/de6f/0900766b8002c943.pdf) |
-| TVS VIN | SMCJ60CA | VRWM 60 V, VBR 66.7–73.7 V, kẹp 96.8 V ở 15.5 A | C511910 / 7037 / 0.20 | [Bourns](https://www.bourns.com/docs/Product-Datasheets/SMCJ.pdf) |
+| TVS VIN | SMCJ60CA | VRWM 60 V, VBR 66.7–73.7 V, kẹp 96.8 V ở 15.5 A. Hàng thật của mã LCSC này là BORN, xem mục 1.1 | C511910 / 7037 / 0.20 | [Bourns](https://www.bourns.com/docs/Product-Datasheets/SMCJ.pdf) |
 | MOSFET P ×2 (Q1, Q2) | IRFR5410TRPBF | −100 V, VGS ±20 V, 205 mΩ ở −10 V, DPAK. Thay ZXMP10A18GTA, xem mục 5 | C3018 | [Infineon](https://www.infineon.com/dgdl/irfr5410pbf.pdf?fileId=5546d462533600a40153563296ee20e8) |
 | Bus switch | SN74CBTLV3245APWR | Ioff khi VCC = 0; Ron tối đa 7 Ω ở VI = 0 và 15 Ω ở VI = 2.4 V, VCC = 3 V (tr. 7) | C7156 / 1815 / 0.64 | [TI](https://www.ti.com/lit/ds/symlink/sn74cbtlv3245a.pdf) |
 | Giám sát VTREF | TPS3808G30DBVR | Ngưỡng 2.79 V ±1.5 %, SENSE 0–6.5 V không phụ thuộc VDD (tr. 3, 5, 6) | C189211 / 11260 / 0.85 | [TI](https://www.ti.com/lit/ds/symlink/tps3808.pdf) |
 | Giám sát 3V3 | TLV803EA29DBZR | 2.93 V, cực máng hở, trễ 200 ms | C1852114 / 2088 / 0.44 | [TI](https://www.ti.com/lit/ds/symlink/tlv803e.pdf), chung với TLV809E |
-| Buffer NRST | SN74LVC1G07DCKR | Cực máng hở, không đảo, có Ioff | C19829628 / 2082 / 0.06 | [TI](https://www.ti.com/lit/ds/symlink/sn74lvc1g07.pdf) |
+| Buffer NRST | SN74LVC1G07DCKR | Cực máng hở, không đảo, có Ioff. Hàng thật là TECH PUBLIC, xem mục 1.1 | C19829628 / 2082 / 0.06 | [TI](https://www.ti.com/lit/ds/symlink/sn74lvc1g07.pdf) |
 | CAN FD controller | MCP2518FDT-E/SL | 2.7–5.5 V, SPI tối đa 17 MHz (tr. 81) | C626758 / 6083 / 1.51 | [Microchip](https://ww1.microchip.com/downloads/en/DeviceDoc/External-CAN-FD-Controller-with-SPI-Interface-DS20006027B.pdf) |
 | CAN transceiver | TCAN3413DR | 3.3 V, 8 Mbit/s, bus ±58 V, rò 5 µA khi mất nguồn (tr. 1, 7) | C22433320 / 1207 / 1.09 | [TI](https://www.ti.com/lit/ds/symlink/tcan3413.pdf) |
 | ESD CAN | ESD2CANFD24DBZR | ±24 V, 2.5 pF (tối đa 4.2 pF, tr. 6) | C20345391 / 2409 / 0.18 | [TI, bản -Q1](https://www.ti.com/lit/ds/symlink/esd2can24-q1.pdf) |
 | ESD tín hiệu ×2 | TPD4E05U06DQAR | VRWM 5.5 V, khoảng 0.5 pF | C138714 / 93527 / 0.08 | [TI](https://www.ti.com/lit/ds/symlink/tpd4e05u06.pdf) |
-| ESD USB | USBLC6-2SC6 | USB 2.0 | C2687116 / 134639 / 0.05 | [ST](https://www.st.com/resource/en/datasheet/usblc6-2.pdf) |
+| ESD USB | USBLC6-2SC6 | USB 2.0. Hàng thật là UMW, xem mục 1.1 | C2687116 / 134639 / 0.05 | [ST](https://www.st.com/resource/en/datasheet/usblc6-2.pdf) |
 | MOSFET N cho OE# | BSS138 (hãng R+O) | VGS(th) 0.8–1.6 V | C7420339 / 508262 / 0.03 | [R+O](https://www.lcsc.com/datasheet/C7420339.pdf) |
 | USB-C | TYPE-C-31-M-12 (HRO) | Có footprint KiCad; bảng chân đã đối chiếu | C165948 / 193486 / 0.19 | [LCSC](https://www.lcsc.com/datasheet/C165948.pdf) |
 | Thạch anh 40 MHz | X322540MMB4SI (YXC) | 3225, 10 pF, ESR ≤ 40 Ω. Thay loại 15 pF, xem mục 5 | C5210647 | [LCSC](https://www.lcsc.com/datasheet/C5210647.pdf) |
@@ -37,6 +37,18 @@
 Cầu chì: I²t 3.65 A²s đọc từ bảng bị lệch cột, cần đối chiếu lại bản gốc của Littelfuse.
 
 Mã của mọi điện trở, tụ, LED và header nằm trong trường `MPN` của schematic. Điện trở 1 %; tụ nhỏ X7R, X5R hoặc C0G. Các mã R và C chung này lấy từ dữ liệu nhà phân phối, chưa mở từng datasheet.
+
+### 1.1 Mã LCSC không phải hàng của hãng ghi trong BOM
+
+Đối chiếu tên hãng trên LCSC cho mọi dòng BOM, ngày 2026-12-29. L2 (C96899) không tra được. Ba mã khác hãng; `bom.csv` và schematic **chưa sửa**:
+
+| Ref | BOM ghi | Hàng thật | Datasheet đã đọc | So với bản gốc |
+|---|---|---|---|---|
+| D1 | Bourns | BORN | [C511910](https://datasheet.lcsc.com/datasheet/pdf/2fbf12c65b5205f8a570dec2e320393c.pdf?productCode=C511910) tr. 3 | VBR 66.7–73.7 V, kẹp 96.8 V ở 15.5 A: giống |
+| D3 | STMicroelectronics | UMW | [C2687116](https://datasheet.lcsc.com/datasheet/pdf/cb339b3dae40ca0f3986b4e9f6690755.pdf?productCode=C2687116) tr. 1, 3 | Thứ tự chân giống; 5 V, tối đa 1 pF |
+| U8 | Texas Instruments | TECH PUBLIC | [C19829628](https://datasheet.lcsc.com/datasheet/pdf/6c39ccd5d46e4d1652f05f4c084d954e.pdf?productCode=C19829628) tr. 1–3 | Thứ tự chân giống; cực máng hở, chịu 5.5 V khi mất nguồn, rò tối đa 10 µA |
+
+Mạch vẫn đúng với cả ba. Chưa thử độ bền xung và ESD của các hãng này.
 
 ## 2. Controller CAN FD: hai phương án
 

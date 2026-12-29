@@ -50,6 +50,7 @@ Vẫn phải nhìn hình xem trước của JLCPCB trước khi xác nhận, nh�
 
 - Chưa thử trên phần cứng. Nên làm ít board trước, theo [bringup.md](bringup.md).
 - Tồn kho và giá phải kiểm lại trên JLCPCB. L1 (SRN6045TA-330M) lần xem gần nhất còn 231 con.
+- `bom.csv` ghi sai hãng của D1, D3, U8; mã LCSC đúng ([parts.md](parts.md) mục 1.1).
 - Vít M2.5: đầu vít, vòng đệm và trụ đỡ không quá **6 mm** đường kính.
 - Các rủi ro thiết kế: [review.md](review.md), [layout.md](layout.md) mục 7, [calculations.md](calculations.md) mục 3 và 10.
 
