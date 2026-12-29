@@ -27,11 +27,11 @@
 | USB-C | TYPE-C-31-M-12 (HRO) | Có footprint KiCad; bảng chân đã đối chiếu | C165948 / 193486 / 0.19 | [LCSC](https://www.lcsc.com/datasheet/C165948.pdf) |
 | Thạch anh 40 MHz | X322540MMB4SI (YXC) | 3225, 10 pF, ESR ≤ 40 Ω. Thay loại 15 pF, xem mục 5 | C5210647 | [LCSC](https://www.lcsc.com/datasheet/C5210647.pdf) |
 | Cuộn chống nhiễu CAN (không lắp) | ACT45B-510-2P-TL003 | Hai cuộn 1–4, 2–3 | C76584 | [TDK](https://product.tdk.com/system/files/dam/doc/product/emc/emc/cmf_cmc/catalog/cmf_automotive_signal_act45b_en.pdf) |
-| Cuộn cảm 3.3 V | SWPA4030S3R9MT (Sunlord) | 3.9 µH, 3 A | C96899 | `CHƯA XÁC MINH` |
+| Cuộn cảm 3.3 V | SWPA4030S3R9MT (Sunlord) | 3.9 µH, Isat 3.0 A, Irms 2.1 A, DCR ≤ 74 mΩ | C96899 | [Sunlord, bản 2016 trên diễn đàn TI](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/196/Inductor.pdf) tr. 8, 19; pad khớp |
 | Zener cổng | BZT52C12 (GOODWORK) | 12 V, giới hạn VGS | C2932744 | [LCSC](https://www.lcsc.com/datasheet/C2932744.pdf) |
 | Tụ hóa VIN | RVT2A100M0607 (ROQANG) | 10 µF, 100 V | C72482 | [LCSC](https://www.lcsc.com/datasheet/C72482.pdf) |
-| J1 trên board | Molex 43045-1600 | Micro-Fit 2×8, dây ra vỏ: [j1-harness.md](j1-harness.md) | C277731 | Bản vẽ `CHƯA XÁC MINH` |
-| J2 STDC14 | Samtec FTSH-107-01-L-DV-K | 1.27 mm, 2×7 | C5307809 | [Samtec](https://suddendocs.samtec.com/catalog_english/ftsh_smt.pdf); kích thước pad `CHƯA XÁC MINH` |
+| J1 trên board | Molex 43045-1600 | Micro-Fit 2×8, dây ra vỏ: [j1-harness.md](j1-harness.md) | C277731 | Bản vẽ SD-43045-001, đã đối chiếu footprint |
+| J2 STDC14 | Samtec FTSH-107-01-L-DV-K | 1.27 mm, 2×7 | C5307809 | [Samtec](https://suddendocs.samtec.com/catalog_english/ftsh_smt.pdf); pad theo [bản vẽ footprint](https://suddendocs.samtec.com/prints/ftsh-1xx-xx-xxx-dv-xxx-footprint.pdf) rev H |
 | Nút bấm | TS-1187A-B-A-B (XKB) | Pad 1-1 và 2-2 đã đối chiếu | C318884 | [LCSC](https://www.lcsc.com/datasheet/C318884.pdf) |
 
 Cầu chì: I²t 3.65 A²s đọc từ bảng bị lệch cột, cần đối chiếu lại bản gốc của Littelfuse.

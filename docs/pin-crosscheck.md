@@ -277,7 +277,7 @@ Nguồn: TDK ACT45B (windings 1-4 and 2-3), tr. 3. Footprint: `service_probe:CMC
 
 ## J1: 43045-1600
 
-Nguồn: Molex 43045-1600, drawing not obtained (CHƯA XÁC MINH), tr. -. Footprint: `service_probe:MicroFit_43045-1600_BoardEdge`
+Nguồn: Molex 43045-1600, drawing SD-43045-001, tr. -. Footprint: `service_probe:MicroFit_43045-1600_BoardEdge`
 
 | Chân | Datasheet | Symbol | Pad | |
 |---|---|---|---|---|
@@ -300,7 +300,7 @@ Nguồn: Molex 43045-1600, drawing not obtained (CHƯA XÁC MINH), tr. -. Footpr
 
 ## J2: FTSH-107-01-L-DV-K
 
-Nguồn: ST UM2408 STDC14 table and brief 2.2; Samtec FTSH land pattern not obtained (CHƯA XÁC MINH), tr. -. Footprint: `service_probe:PinHeader_2x07_P1.27mm_Samtec_FTSH-107`
+Nguồn: ST UM2408 STDC14 table and brief 2.2; Samtec FTSH footprint drawing rev H, tr. -. Footprint: `service_probe:PinHeader_2x07_P1.27mm_Samtec_FTSH-107`
 
 | Chân | Datasheet | Symbol | Pad | |
 |---|---|---|---|---|

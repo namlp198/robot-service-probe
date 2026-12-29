@@ -46,4 +46,4 @@ J5 nối vỏ PT với GND qua R44 (1 MΩ, 1206) song song C41 (4.7 nF, 1 kV, 12
 
 - **Không có chân GND tiếp xúc trước.** Cắm nóng dựa vào khởi động mềm và ESD.
 - Sau khi rút, chân VIN phía máy (đực) còn điện áp tụ trong thời gian ngắn.
-- Bản vẽ và cách đánh số chân 1 của Molex: `CHƯA XÁC MINH`.
+- Đã đối chiếu footprint và chân 1 với bản vẽ Molex SD-43045-001: khớp.

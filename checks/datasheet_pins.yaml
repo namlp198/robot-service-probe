@@ -76,14 +76,14 @@ L3:
   page: 3
   pins: {1: 1, 2: 2, 3: 3, 4: 4}
 J1:
-  source: Molex 43045-1600, drawing not obtained (CHƯA XÁC MINH)
+  source: Molex 43045-1600, drawing SD-43045-001
   page: "-"
   pins: {1: VIN | P1_VIN, 2: GND | 3_GND, 3: CANH | 1_CANH, 4: GND | 6_GND, 5: UART in | 4_UART_in,
          6: SWO | 11_SWO, 7: GND | 8_GND, 8: SWDIO | 7_SWDIO, 9: GND | P2_GND, 10: PLUG_DET | 14_PLUG_DET,
          11: CANL | 2_CANL, 12: VTREF | 13_VTREF, 13: UART out | 5_UART_out, 14: NRST | 12_NRST,
          15: GND | 10_GND, 16: SWCLK | 9_SWCLK}
 J2:
-  source: ST UM2408 STDC14 table and brief 2.2; Samtec FTSH land pattern not obtained (CHƯA XÁC MINH)
+  source: ST UM2408 STDC14 table and brief 2.2; Samtec FTSH footprint drawing rev H
   page: "-"
   pins: {1: NC, 2: NC, 3: T_VCC | VCC, 4: T_JTMS/SWDIO | JTMS/SWDIO, 5: GND, 6: T_JCLK/SWCLK | JCLK/SWCLK, 7: GND,
          8: T_JTDO/SWO | JTDO/SWO, 9: T_JRCLK | JRCLK/NC, 10: T_JTDI | JTDI/NC, 11: GNDDetect, 12: T_NRST | RST,

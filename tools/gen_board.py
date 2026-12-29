@@ -116,7 +116,7 @@ RULES = '''(version 1)
   (constraint clearance (min 0.2mm)))
 '''
 STACKUP = [("F.Mask", 0.01524, None), ("F.Cu", 0.035, None), ("dielectric 1", 0.2104, ("prepreg", 4.4)),
-           ("In1.Cu", 0.0152, None), ("dielectric 2", 1.065, ("core", 4.43)), ("In2.Cu", 0.0152, None),
+           ("In1.Cu", 0.0152, None), ("dielectric 2", 1.065, ("core", 4.6)), ("In2.Cu", 0.0152, None),
            ("dielectric 3", 0.2104, ("prepreg", 4.4)), ("B.Cu", 0.035, None), ("B.Mask", 0.01524, None)]
 
 
@@ -290,7 +290,7 @@ def project_settings():
 
 
 def stackup_text():
-    """JLCPCB JLC04161H-7628, 1.6 mm; values from the generated stackup files listed in docs/layout.md."""
+    """JLCPCB JLC04161H-7628, 1.6 mm; values from https://jlcpcb.com/impedance."""
     rows = []
     for name, thickness, dielectric in STACKUP:
         kind, er = dielectric or ("copper" if name.endswith("Cu") else
