@@ -1,0 +1,58 @@
+1. 5 V buck, LM5164
+  fsw = 396 kHz, L = 33 uH
+  VIN  load  tON(ns)  dIL(A)  Ipk(A)  Iin(A)  P_IC(W)  P_L(W)  eff(%)  dT_IC(C)
+    9   0.5     1404   0.170    0.59   0.310     0.25    0.04    88.0        11
+    9   1.0     1404   0.170    1.09   0.675     0.90    0.17    79.3        39
+  [PASS] tON at 9 V: 1404 ns > 50 ns
+  [PASS] peak current at 9 V: 1.09 A < 1.25 A (min limit)
+   12   0.5     1053   0.223    0.61   0.232     0.24    0.04    88.8        11
+   12   1.0     1053   0.223    1.11   0.502     0.85    0.17    81.3        37
+  [PASS] tON at 12 V: 1053 ns > 50 ns
+  [PASS] peak current at 12 V: 1.11 A < 1.25 A (min limit)
+   24   0.5      527   0.303    0.65   0.117     0.27    0.04    88.6        12
+   24   1.0      527   0.303    1.15   0.250     0.83    0.18    82.9        36
+  [PASS] tON at 24 V: 527 ns > 50 ns
+  [PASS] peak current at 24 V: 1.15 A < 1.25 A (min limit)
+   48   0.5      263   0.343    0.67   0.061     0.36    0.05    85.9        16
+   48   1.0      263   0.343    1.17   0.128     0.97    0.18    81.2        42
+  [PASS] tON at 48 V: 263 ns > 50 ns
+  [PASS] peak current at 48 V: 1.17 A < 1.25 A (min limit)
+   60   0.5      211   0.351    0.68   0.049     0.42    0.05    84.4        18
+   60   1.0      211   0.351    1.18   0.104     1.06    0.18    80.1        46
+  [PASS] tON at 60 V: 211 ns > 50 ns
+  [PASS] peak current at 60 V: 1.18 A < 1.25 A (min limit)
+  [PASS] inductor saturation: 2.0 A typ > 1.75 A max limit
+  [PASS] fuse 1.5 A, 75 % derating: 0.68 A < 1.12 A at 9 V
+  UVLO on 7.98 V, off 7.45 V
+  [PASS] UVLO below 9 V: worst case on 8.25 V
+2. 3.3 V rail, AP63203
+  ESP32-S3 Wi-Fi TX peak        355 mA
+  PSRAM, flash, margin          100 mA
+  TCAN3413 dominant max          60 mA
+  MCP2518FD max                  20 mA
+  LEDs, pull-ups, logic          30 mA
+  total peak 565 mA
+  [PASS] 3.3 V load within 1 A: 0.56 A
+  [PASS] 5 V current with 1 A on 3.3 V: 0.75 A < 1.0 A (88 % efficiency assumed)
+  ripple current 0.26 A at 3.9 uH, 1.1 MHz
+3. VIN clamp, SMCJ60CA (bidirectional)
+  [PASS] no conduction at 60 V, -40 C: VBR min 62.4 V
+  [PASS] clamp below 100 V at rated Ipp, 25 C: 96.8 V at 15.5 A (margin 3.2 V)
+  Rdyn 1.49 ohm; hot (70 C) VBR max 77.0 V; 90 V reached at 8.7 A; 100 V reached at 15.4 A
+4. Inrush
+  C = 14.0 uF, E = 16.1 mJ at 48 V; without soft start I2t <= 0.074 A2s
+  [PASS] fuse survives unlimited inrush: 0.074 < 22 % of 3.65 A2s
+  soft start for 0.5 A: dV/dt = 36 V/ms, 1.3 ms at 48 V
+5. Bus switch enable, TPS3808G30 on VTREF, TLV803EA29 on 3V3
+  [PASS] disconnects at or above 2.7 V: falling threshold 2.748-2.832 V
+  [PASS] connected at 3.0 V: rising threshold max 2.916 V
+  [PASS] release delay covers ESP32 power-up glitch: 180 ms min vs 60 us glitch
+6. CAN FD timing and clock tolerance
+  [PASS] FDCAN2 50 MHz: 500 kbit/s, 2 Mbit/s, sample 80%/80%, clock tolerance +/-0.78%
+  [PASS] MCP2518FD 40 MHz: 500 kbit/s, 2 Mbit/s, sample 80%/80%, clock tolerance +/-0.78%
+  [PASS] HSI is not accurate enough (expected): HSI +/-1.47% at -20..105 C > +/-0.78%
+  [PASS] crystal 20 ppm + 30 ppm drift: 0.005 %
+  TDC: loop delay max 180 ns vs data sample point 400 ns; TDCO = 20 (50 MHz), 16 (40 MHz)
+  SPI: 0.85*(40/2) = 17 MHz max; use 16 MHz (80 MHz / 5)
+  FDCAN1 message RAM in use: 37 of 2560 words
+RESULT: all checks pass
