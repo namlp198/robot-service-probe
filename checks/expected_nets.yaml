@@ -30,6 +30,7 @@ gpio:
     CAN_MISO: 15
     CAN_CS: 16
     CAN_INT: 2
+    CAN_STB: 38             # added after the independent review, not in the brief
     ARM_BTN: 6
     VTREF_ADC: 1
     BUS_EN_STAT: 8
@@ -72,8 +73,8 @@ service_port:
 # ---------------------------------------------------------------------------
 nets:
   # --- power path (2.4) ---
-  VIN: [J1.1, TP1.1]
-  VIN_F: [Q1.2]                                  # after the fuse; Q1 drain faces the input
+  VIN: [J1.1]
+  VIN_F: [Q1.2, TP1.1]                                  # after the fuse; Q1 drain faces the input
   VIN_MID: [Q1.3, Q2.3]                          # sources together
   PGATE: [Q1.1, Q2.1]
   VIN_P: [Q2.2, U2.2]
@@ -192,7 +193,7 @@ nets:
   # --- CAN FD (2.7) ---
   CAN_TXD: [U9.1, U10.1]
   CAN_RXD: [U9.2, U10.4]
-  CAN_STB: [U9.9, U10.8]
+  CAN_STB: [U1.31, U10.8]                        # a reset of the ESP32 returns the transceiver to standby
   CAN_INT1: [U9.8]
   OSC1: [U9.6, Y1.1]
   OSC2: [U9.5]
@@ -336,7 +337,6 @@ unconnected:
   U1.28: IO35, free
   U1.29: IO36, free
   U1.30: IO37, free
-  U1.31: IO38, free
   U1.32: IO39, free
   U1.33: IO40, free
   U1.34: IO41, free
@@ -346,6 +346,7 @@ unconnected:
   U5.1: NC in the datasheet
   U8.1: NC in the datasheet
   U9.3: CLKO not used
+  U9.9: XSTBY not used, it keeps its state when the ESP32 resets; firmware makes it an output
   D4.6: NC in the datasheet
   D4.7: NC in the datasheet
   D4.9: NC in the datasheet

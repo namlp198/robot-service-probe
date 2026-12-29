@@ -2,12 +2,13 @@
 
 Board A: máy chẩn đoán Wi-Fi cầm tay cho robot (ESP32-S3, KiCad 10).
 
-Trạng thái: đã đặt linh kiện, chờ duyệt Cổng 3. Chưa đi dây.
+Trạng thái: đã đi dây và review độc lập, chờ duyệt Cổng 4. Chưa xuất file sản xuất, chưa thử trên phần cứng.
 
 - [Schematic (PDF)](outputs/schematic.pdf), [báo cáo ERC](outputs/erc.rpt)
 - [Yêu cầu và mâu thuẫn](docs/requirements.md)
 - [Linh kiện](docs/parts.md), [đối chiếu chân](docs/pin-crosscheck.md)
 - [Đặt linh kiện, stackup, luật thiết kế](docs/layout.md)
+- [Review độc lập](docs/review.md), [báo cáo DRC](outputs/drc.rpt), [các lớp đồng (PDF)](outputs/board-copper.pdf)
 - [Dây nối J1](docs/j1-harness.md)
 - [Tính toán](docs/calculations.md)
 - [Sơ đồ khối](docs/block-diagram.md)
@@ -22,6 +23,7 @@ Cần Python 3 với PyYAML và KiCad 10.
 | `python checks/check_netlist.py` | So mọi chân với `checks/expected_nets.yaml` |
 | `python checks/test_check_netlist.py` | Cố ý nối sai trên bản sao để chứng minh script bắt được lỗi |
 | `python checks/check_erc_full.py` | ERC với cả 4 loại kiểm KiCad mặc định bỏ qua; in lý do của cảnh báo được chấp nhận |
+| `python checks/check_bom.py` | Mọi linh kiện có hãng, mã, số LCSC; điện trở 1 % |
 | `python checks/check_drc_full.py` | DRC với mọi loại kiểm |
 | `<KiCad>\bin\python.exe checks/check_routing.py` | Đo GND, SWD, USB, CAN, điện trở đường nguồn (cần Node.js) |
 | `node checks/impedance.mjs` | Tính trở kháng cặp USB và CAN |

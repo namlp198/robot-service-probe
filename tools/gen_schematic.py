@@ -14,17 +14,47 @@ from ksch import Library, Sheet, Str, dump, num, uid, G
 
 ROOT = Path(__file__).resolve().parent.parent
 PROJECT = "robot-service-probe"
-REV, DATE = "0.2", "2026-12-29"
+REV, DATE = "0.3", "2026-12-29"
 LIB = "service_probe"
 
 # value -> (footprint, manufacturer, MPN, LCSC, rating shown on the sheet)
 R0402 = "Resistor_SMD:R_0402_1005Metric"
 R0603 = "Resistor_SMD:R_0603_1608Metric"
+R0805 = "Resistor_SMD:R_0805_2012Metric"
+R1206 = "Resistor_SMD:R_1206_3216Metric"
 C0402 = "Capacitor_SMD:C_0402_1005Metric"
 C0603 = "Capacitor_SMD:C_0603_1608Metric"
 C0805 = "Capacitor_SMD:C_0805_2012Metric"
 C1206 = "Capacitor_SMD:C_1206_3216Metric"
 C1210 = "Capacitor_SMD:C_1210_3225Metric"
+
+
+# (value, footprint): (manufacturer, MPN, LCSC, extra field, its text). Values and stock from
+# jlcsearch.tscircuit.com, 2026-12-29. All resistors are 1 %: the dividers R6/R7 and R8/R9 need it.
+_UR, _SAM = "UNI-ROYAL", "Samsung"
+GENERIC = {
+    ("0", R0402): (_UR, "0402WGF0000TCE", "C17168"), ("22", R0402): (_UR, "0402WGF220JTCE", "C25092"),
+    ("33", R0402): (_UR, "0402WGF330JTCE", "C25105"), ("470", R0402): (_UR, "0402WGF4700TCE", "C25117"),
+    ("1k", R0402): (_UR, "0402WGF1001TCE", "C11702"), ("5.1k", R0402): (_UR, "0402WGF5101TCE", "C25905"),
+    ("10k", R0402): (_UR, "0402WGF1002TCE", "C25744"), ("31.6k", R0402): (_UR, "0402WGF3162TCE", "C11463"),
+    ("49.9k", R0402): (_UR, "0402WGF4992TCE", "C25897"), ("100k", R0402): (_UR, "0402WGF1003TCE", "C25741"),
+    ("158k", R0402): (_UR, "0402WGF1583TCE", "C99856"), ("330k", R0402): (_UR, "0402WGF3303TCE", "C25778"),
+    ("0", R0603): (_UR, "0603WAF0000T5E", "C21189"), ("100k", R0603): (_UR, "0603WAF1003T5E", "C25803"),
+    ("432k", R0603): (_UR, "0603WAF4323T5E", "C23171"), ("1", R0805): (_UR, "0805W8F100KT5E", "C25271"),
+    ("60.4", R1206): (_UR, "1206W4F604JT5E", "C57572"), ("1M", R1206): (_UR, "1206W4F1004T5E", "C17927"),
+    ("15p", C0402): ("FH", "0402CG150J500NT", "C1548", "C0G"), ("100p", C0402): ("FH", "0402CG101J500NT", "C1546", "C0G"),
+    ("2.2n", C0402): ("Yageo", "CC0402KRX7R9BB222", "C106861", "X7R"), ("3.3n", C0402): ("Yageo", "CC0402KRX7R9BB332", "C107028", "X7R"),
+    ("4.7n", C0402): ("Yageo", "CC0402KRX7R9BB472", "C106208", "X7R"), ("100n", C0402): (_SAM, "CL05B104KB54PNC", "C307331", "X7R"),
+    ("1u", C0603): (_SAM, "CL10A105KB8NNNC", "C15849", "X5R"), ("100n", C0805): (_SAM, "CL21B104KCFNNNE", "C28233", "X7R"),
+}
+
+
+def generic(value, fp, fields):
+    """Order data of a common resistor or capacitor, unless the sheet names a part."""
+    if fields or (value, fp) not in GENERIC:
+        return fields
+    maker, number, lcsc, *kind = GENERIC[value, fp]
+    return {**mpn(maker, number, lcsc), **({"Dielectric": kind[0]} if kind else {"Tolerance": "1 %"})}
 
 
 def mpn(maker, number, lcsc="", datasheet=None):
@@ -38,9 +68,11 @@ class Board(Sheet):
     """Shortcuts for the parts used many times."""
 
     def r(self, ref, value, x, y, rot=0, fp=R0402, **kw):
+        kw["fields"] = generic(value, fp, kw.get("fields"))
         return self.part("Device:R", ref, value, x, y, rot, fp=fp, **kw)
 
     def c(self, ref, value, x, y, rot=0, fp=C0402, rating=None, **kw):
+        kw["fields"] = generic(value, fp, kw.get("fields"))
         return self.part("Device:C", ref, value, x, y, rot, fp=fp, rating=rating, **kw)
 
     def cap_to_gnd(self, ref, value, x, rail, fp=C0402, rating=None, **kw):
@@ -65,7 +97,7 @@ def power_sheet(s):
     y = 22
     s.port("VIN", (9, y), 180, "input")
     s.wire((9, y), (14, y))
-    s.tp("TP1", "VIN", 11, y)
+    s.tp("TP1", "VIN_F", 20, y)                   # after the fuse, so a slip of the probe blows F1
     s.part("Device:Fuse", "F1", "045201.5MRL", 15.5, y, 90, fp="Fuse:Fuse_Littelfuse-NANO2-451_453",
            rating="1.5 A slow, 125 V DC",
            fields=mpn("Littelfuse", "045201.5MRL", "C151122",
@@ -302,7 +334,7 @@ def esp32_sheet(s):
         s.wire((54, y), (43, y))
         s.label(net, (43.5, y))
         s.tp(ref, net, 43, y, 90)
-    s.nc((54, 34), *[(66, y) for y in (36, 37, 38, 39, 40, 41, 42, 43, 44, 45)])
+    s.nc((54, 34), *[(66, y) for y in (36, 37, 38, 40, 41, 42, 43, 44, 45)])
     for net, ref, y in (("U0TXD", "TP15", 29), ("U0RXD", "TP16", 30)):
         s.wire((66, y), (73, y))
         s.label(net, (66.8, y))
@@ -310,7 +342,7 @@ def esp32_sheet(s):
     s.wire((66, 31), (72, 31))
     s.label("ESP_UART_TX", (66.8, 31))
     right = {"ESP_UART_RX": (32, "input"), "USB_DN": (33, "bidirectional"), "USB_DP": (34, "bidirectional"),
-             "LED_STATUS": (35, "output"), "LED_LINK": (46, "output"), "LED_ARMED": (47, "output")}
+             "LED_STATUS": (35, "output"), "CAN_STB": (39, "output"), "LED_LINK": (46, "output"), "LED_ARMED": (47, "output")}
     for net, (y, shape) in right.items():
         s.wire((66, y), (68, y))
         s.port(net, (68, y), 0, shape)
@@ -591,8 +623,9 @@ def can_sheet(s):
     s.label("CAN_TXD", (41, 32))
     s.wire((36, 35), (38, 35))
     s.port("CAN_INT", (38, 35), 0, "output")
-    s.wire((36, 36), (54, 36))
-    s.label("CAN_STB", (43.3, 36))
+    s.nc((36, 36))
+    s.wire((47, 36), (54, 36))
+    s.port("CAN_STB", (47, 36), 180, "input")
     s.wire((36, 37), (37, 37), (37, 42), (39, 42))
     s.label("CAN_INT1", (37, 40.5))
     s.r("R30", "10k", 40.5, 42, 90)
@@ -654,7 +687,7 @@ def can_sheet(s):
            fields=mpn("Texas Instruments", "ESD2CANFD24DBZR", "C20345391"),
            texts={"Reference": (2.3, -0.4, "left"), "Value": (-3.5, 5.8, "left")})
     s.gnd((102, 45.5))
-    s.text("STB is high (standby, no transmission) until firmware sets XSTBY low: R29.\n"
+    s.text("STB is high (standby, no transmission) unless IO38 drives it low: R29. A software restart does not reset IO38.\n"
            "JP3 and JP4: 120 ohm termination, closed by default. Open both to remove it.\n"
            "L3 not fitted. To use it, remove R31 and R32.\n"
            "Do not connect this bus to the motor CAN bus.", (6, 55))

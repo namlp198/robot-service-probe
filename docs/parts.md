@@ -36,7 +36,7 @@
 
 Cầu chì: I²t 3.65 A²s đọc từ bảng bị lệch cột, cần đối chiếu lại bản gốc của Littelfuse.
 
-Mã của mọi tụ, LED và header nằm trong trường `MPN` của schematic. Điện trở và tụ nhỏ dùng giá trị chung, sẽ gán mã khi lập BOM ở Giai đoạn 4.
+Mã của mọi điện trở, tụ, LED và header nằm trong trường `MPN` của schematic. Điện trở 1 %; tụ nhỏ X7R, X5R hoặc C0G. Các mã R và C chung này lấy từ dữ liệu nhà phân phối, chưa mở từng datasheet.
 
 ## 2. Controller CAN FD: hai phương án
 

@@ -74,7 +74,7 @@ PLACE = {
     "R41": (66, 42.35, 0), "R42": (69.2, 42.35, 0), "R43": (72.4, 42.35, 0),
     "D7": (66, 43.8, 180), "D8": (69.2, 43.8, 180), "D9": (72.4, 43.8, 180),
     # test points, bottom side
-    "TP1": (13.5, 37.2, 0, "B"), "TP5": (17.5, 40.5, 0, "B"), "TP2": (57, 16.1, 0, "B"),
+    "TP1": (18, 33.2, 0, "B"), "TP5": (17.5, 40.5, 0, "B"), "TP2": (57, 16.1, 0, "B"),
     "TP3": (59.5, 27, 0, "B"), "TP17": (59.5, 31, 0, "B"), "TP4": (16.5, 6.5, 0, "B"),
     "TP6": (16.5, 9.9, 0, "B"), "TP7": (16.5, 13.1, 0, "B"), "TP8": (16.5, 16.3, 0, "B"),
     "TP9": (16.5, 19.5, 0, "B"), "TP10": (15.2, 28, 0, "B"), "TP11": (22.2, 28, 0, "B"),
@@ -83,7 +83,7 @@ PLACE = {
 }
 
 # Bottom side names of the test points and jumpers.
-TP_NAMES = {"TP1": "VIN", "TP2": "+5V", "TP3": "+3V3", "TP4": "VTREF", "TP5": "GND", "TP6": "SWDIO",
+TP_NAMES = {"TP1": "VIN_F", "TP2": "+5V", "TP3": "+3V3", "TP4": "VTREF", "TP5": "GND", "TP6": "SWDIO",
             "TP7": "SWCLK", "TP8": "SWO", "TP9": "NRST", "TP10": "CANH", "TP11": "CANL", "TP12": "GNDDET",
             "TP13": "IO10", "TP14": "IO14", "TP15": "TXD0", "TP16": "RXD0", "TP17": "GND"}
 # Top side texts: (text, x, y, size, rotation)
@@ -95,11 +95,12 @@ TOP_TEXT = [
     ("SHELL", 8.4, 39.45, 0.8, 0), ("J1", 5.4, 38.1, 1.0, 0), ("USB", 46.2, 10.4, 0.8, 0), ("J2", 10.6, 1.6, 1.0, 0),
 ]
 BOTTOM_TEXT = [
-    ("ROBOT SERVICE PROBE  REV 0.2", 41, 14, 1.0, 0),
+    ("ROBOT SERVICE PROBE  REV 0.3", 41, 14, 1.0, 0),
     ("DISABLE MOTOR POWER\nBEFORE DEBUG", 41, 19.5, 1.5, 0),
     ("USE J1 OR J2, NOT BOTH\n3.3 V TARGET ONLY", 41, 25, 1.2, 0),
     ("NOT A SAFETY DEVICE", 41, 29, 1.0, 0),
     ("WI-FI LABEL", 41, 32.6, 1.0, 0),
+    ("FIT L3 OR R31+R32", 18, 31, 0.8, 0),
 ]
 LABEL_BOX = (26, 31.6, 56, 44)           # free area for the Wi-Fi label, bottom side
 
@@ -310,7 +311,7 @@ def main():
     board.GetDesignSettings().SetBoardThickness(mm(1.6))
     title = board.GetTitleBlock()
     title.SetTitle("Robot service probe - board A")
-    title.SetRevision("0.2")
+    title.SetRevision("0.3")
     title.SetDate("2026-12-29")
     place(board, netlist())
     outline(board)

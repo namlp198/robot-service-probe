@@ -19,6 +19,7 @@ flowchart LR
   USB <-->|USB 2.0| ESP
   ESP <-->|SPI 16 MHz| MCP["MCP2518FD + 40 MHz"]
   MCP <--> TC["TCAN3413"]
+  ESP -->|IO38: standby| TC
   TC <--> T["120 Ω chia đôi + jumper + ESD"]
   T <--> CAN
   ESP <-->|33 Ω| SW["SN74CBTLV3245A"]

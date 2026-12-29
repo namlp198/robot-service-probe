@@ -93,7 +93,7 @@ report(all(r.startswith(("TP", "JP")) for r in bottom),
        f"one side assembly: {len(top)} parts on top, bottom has only {len(bottom)} test points and solder jumpers")
 size = edge.GetWidth() / 1e6 - 0.1, edge.GetHeight() / 1e6 - 0.1
 report(size[0] <= 80.01 and size[1] <= 45.01, f"board {size[0]:.1f} x {size[1]:.1f} mm (limit 80 x 45)")
-need = {"VIN", "+5V", "+3V3", "VTREF", "GND", "SWDIO", "SWCLK", "SWO", "NRST", "CANH", "CANL"}
+need = {"VIN_F", "+5V", "+3V3", "VTREF", "GND", "SWDIO", "SWCLK", "SWO", "NRST", "CANH", "CANL"}
 have = {p.GetNetname().split("/")[-1].replace("T_", "") for r, f in parts.items() if r.startswith("TP") for p in f.Pads()}
 report(need <= have, f"test points for {', '.join(sorted(need))}")
 print("RESULT:", f"{fails} rules not met" if fails else "all placement rules met")

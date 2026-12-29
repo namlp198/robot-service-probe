@@ -74,10 +74,10 @@ Nguồn: [trang trở kháng của JLCPCB](https://jlcpcb.com/impedance), mở n
 | Đường | Điện trở | Sụt áp |
 |---|---|---|
 | J1 → F1 → Q1 → Q2 → U2 (chỉ phần đồng) | 2.3 mΩ | 2.3 mV ở 1 A |
-| L1 → U4 (5V_BUCK) | 9.3 mΩ | 9.3 mV ở 1 A |
+| L1 → U4 (5V_BUCK) | 9.4 mΩ | 9.4 mV ở 1 A |
 | USB-C → U4 (VBUS) | 15 mΩ | 8 mV ở 0.5 A |
 | U4 → U3 (+5V) | 5.6 mΩ | 5.6 mV ở 1 A |
-| L2 → ESP32 (+3V3) | 3.6 mΩ | 3.6 mV ở 1 A |
+| L2 → ESP32 (+3V3) | 3.7 mΩ | 3.7 mV ở 1 A |
 
 Trở kháng tính bằng chương trình giải trường 2D trong `checks/impedance.mjs`, sai số khoảng 3 %, dùng stackup ở mục 2. USB của ESP32-S3 chỉ chạy 12 Mbit/s nên sai lệch nhỏ không ảnh hưởng.
 
@@ -86,7 +86,7 @@ Vài dây tín hiệu ở B.Cu chạy qua ranh giới giữa các vùng nguồn 
 ## 5. DRC và script kiểm tra
 
 - `kicad-cli pcb drc --schematic-parity --severity-all`: 0 lỗi, 0 cảnh báo, 0 kết nối hở, khớp schematic.
-- `python checks/check_drc_full.py` bật thêm 5 loại kiểm KiCad mặc định bỏ qua: 3 cảnh báo tên footprint (JP1, JP2, U8) và 2 cảnh báo dây rẽ lệch tâm via 0.14 mm. Chấp nhận, lý do nằm trong script.
+- `python checks/check_drc_full.py` bật thêm 5 loại kiểm KiCad mặc định bỏ qua: 3 cảnh báo tên footprint (JP1, JP2, U8) và 2 cảnh báo dây rẽ lệch tâm via tối đa 0.15 mm. Chấp nhận, lý do nằm trong script.
 - `checks/check_routing.py` đo các yêu cầu ở mục 4.
 - Chân nào không đủ chỗ cho hai nan tản nhiệt thì được nối thẳng (pad SMD nhỏ) hoặc bỏ nối trên riêng lớp đó (lỗ xuyên). `route_board.py` tự làm và in ra danh sách.
 

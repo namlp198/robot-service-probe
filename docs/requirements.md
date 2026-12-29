@@ -93,7 +93,7 @@ JP1 giữ ST-LINK ở reset, GPIO của nó ở trở kháng cao (UM2408 tr. 17)
 
 - **Cho phép bus switch:** TPS3808G30 đo VTREF, TLV803EA29 đo 3V3 và kéo EN của ESP32. MR của TPS3808 nối EN, nên khi 3V3 thấp hoặc ESP32 bị reset thì SWD, NRST và UART đều ngắt. Nối lại sau 180–420 ms, dài hơn xung thấp 60 µs trên GPIO lúc cấp nguồn.
 - **8 kênh bus switch:** SWDIO, SWCLK, SWO, NRST, UART_TX, UART_RX, BOOT0, một kênh dự phòng.
-- **CAN standby khi khởi động:** sau POR, GPIO0/XSTBY của MCP2518FD là ngõ vào; STB của TCAN3413 có pull-up nội. Thêm 10 kΩ kéo lên. Không cần firmware.
+- **CAN standby khi khởi động:** IO38 của ESP32 điều khiển STB của TCAN3413, R29 10 kΩ kéo lên. IO38 không có trong bảng chân của đề bài. Không dùng XSTBY của MCP2518FD vì chân này giữ nguyên mức khi ESP32 reset. Firmware vẫn phải làm thêm vài việc: [review.md](review.md).
 - **Chống ngược cực không phá hủy:** TVS hai chiều và MOSFET kênh P. TVS một chiều sẽ dẫn thuận và làm đứt cầu chì khi cắm ngược.
 - **Khởi động mềm:** MOSFET kênh P thứ hai, giới hạn dòng nạp khoảng 0.5 A khi cắm nóng.
 - **Chân trống trên J1** đặt quanh VIN, để pin cong hoặc nước không đưa 24–48 V vào tín hiệu 3.3 V.
