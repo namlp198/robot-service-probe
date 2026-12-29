@@ -7,6 +7,7 @@ rest. The result is written to robot-service-probe.kicad_pcb; check it with chec
 Coordinates are millimetres from the top left corner of the board, as in gen_board.py.
 """
 import json
+import math
 import subprocess
 import sys
 import tempfile
@@ -14,7 +15,7 @@ from pathlib import Path
 
 import pcbnew
 
-from gen_board import BOARD, H, KICAD, OX, OY, RADIUS, ROOT, VIN_NETS, W, at, mm
+from gen_board import BOARD, H, KICAD, OX, OY, PLACE, RADIUS, ROOT, VIN_NETS, W, at, mm
 
 F, B, IN1, IN2 = pcbnew.F_Cu, pcbnew.B_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu
 VIA = (0.5, 0.3)                          # signal via: diameter, drill
@@ -93,6 +94,7 @@ APART = [(a, b, 0.6, 2.0) for a in SWCLK for b in SWO] + \
 AVOID = {"nets": SWCLK + SWO + ("T_SWDIO", "SWDIO_A", "ESP_SWDIO"), "layer": 0, "cost": 6,
          "rects": [(48.2, 17.3, 56.8, 25.7), (51.2, 28.6, 61.5, 40.5)]}
 FORCE = {"+3V3": [("U3.1", "C22.1")]}     # sense line of the 3.3 V buck goes to its output capacitor
+HOLE_KEEPOUT = 3.2                        # radius without copper around the M2.5 holes, F.Cu and B.Cu: screw head and washer
 SOLID = ("U2", "C3", "C4", "C5", "C6", "C7", "C8", "C12", "C13", "C19", "C20", "C22", "C23", "U3", "D1", "D3", "D6", "C41", "C35")
 
 
@@ -132,6 +134,13 @@ def job(board):
                                          * min(r.GetWidth(), r.GetHeight()) / 1e6, 3)})
             classes[net or f"-{hole_nets}"] = "VIN60" if net in VIN_NETS else "SHELL" if net == "SHELL" else \
                 "Power" if net in ("+5V", "+3V3", "VBUS", "5V_BUCK", "BUCK3_SW") else "Default" if net else "hole"
+            if fp.GetReference().startswith("H"):                    # round keepout, as strips of 0.4 mm
+                x, y = pad.GetPosition().x / 1e6 - OX, pad.GetPosition().y / 1e6 - OY
+                for k in range(-8, 8):
+                    half = math.sqrt(max(0, HOLE_KEEPOUT ** 2 - (0.4 * min(abs(k), abs(k + 1))) ** 2))
+                    hole_nets += 1
+                    classes[f"-{hole_nets}"] = "hole"
+                    pads.append(pads[-1] | {"net": f"-{hole_nets}", "hole": False, "rect": [round(v, 4) for v in (x - half, y + 0.4 * k, x + half, y + 0.4 * k + 0.4)]})
     pads.sort(key=lambda p: (p["net"], p["ref"], p["number"], p["rect"]))      # same input, same result
     clearance = {"Default": 0.15, "Power": 0.2, "VIN60": 0.6, "SHELL": 1.0, "hole": 0.25}
     nets = []
@@ -186,6 +195,29 @@ def no_pour(board, layer, x, y, half_x, half_y):
     chain = pcbnew.SHAPE_LINE_CHAIN()
     for point in box(x - half_x, y - half_y, x + half_x, y + half_y):
         chain.Append(at(*point))
+    chain.SetClosed(True)
+    zone.Outline().AddOutline(chain)
+    board.Add(zone)
+
+
+def mounting_hole(board, x, y):
+    """No copper, track or via under the screw head and washer: the chassis must not touch GND."""
+    zone = pcbnew.ZONE(board)
+    layers = pcbnew.LSET()
+    layers.AddLayer(F)
+    layers.AddLayer(B)
+    zone.SetLayerSet(layers)
+    zone.SetZoneName("M2.5 screw head")
+    zone.SetIsRuleArea(True)
+    zone.SetDoNotAllowZoneFills(True)
+    zone.SetDoNotAllowTracks(True)
+    zone.SetDoNotAllowVias(True)
+    zone.SetDoNotAllowPads(False)
+    zone.SetDoNotAllowFootprints(False)
+    chain = pcbnew.SHAPE_LINE_CHAIN()
+    for k in range(48):
+        angle = math.tau * k / 48
+        chain.Append(at(x + HOLE_KEEPOUT * math.cos(angle), y + HOLE_KEEPOUT * math.sin(angle)))
     chain.SetClosed(True)
     zone.Outline().AddOutline(chain)
     board.Add(zone)
@@ -260,6 +292,9 @@ def main():
         add_zone(board, nets[net], IN2, outline, priority, f"{net} plane")
     for layer, name in ((F, "GND top"), (IN1, "GND plane"), (IN2, "GND inner 2"), (B, "GND bottom")):
         add_zone(board, nets["GND"], layer, box(0.3, 0.3, W - 0.3, H - 0.3), 0, name)
+    for ref, (x, y, *_) in PLACE.items():
+        if ref.startswith("H"):
+            mounting_hole(board, x, y)
     for ref in SOLID:
         for pad in board.FindFootprintByReference(ref).Pads():
             pad.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)

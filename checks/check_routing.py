@@ -99,9 +99,29 @@ for ref, minimum in (("U2", 6), ("U1", 9)):
     box = pad.GetBoundingBox()
     count = sum(p.GetDrillSize().x > 0 and box.Contains(p.GetPosition()) for p in fp.Pads()) + sum(box.Contains(v.GetPosition()) for v in vias)
     report(count >= minimum, f"{ref} thermal pad: {count} vias (minimum {minimum})")
+
+# 5. mounting holes: free of copper under the screw head and washer (M2.5 washer: 3.0 mm radius, 0.1 mm play)
+SCREW = 3.1
+for ref in ("H1", "H2", "H3", "H4"):
+    c = board.FindFootprintByReference(ref).GetPosition()
+    disc = pcbnew.SHAPE_POLY_SET()
+    disc.NewOutline()
+    for k in range(72):
+        disc.Append(int(c.x + SCREW * 1e6 * math.cos(math.tau * k / 72)), int(c.y + SCREW * 1e6 * math.sin(math.tau * k / 72)))
+    area = touch = 0
+    for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
+        for zone in board.Zones():
+            if zone.IsOnLayer(layer) and not zone.GetIsRuleArea():
+                part = pcbnew.SHAPE_POLY_SET(zone.GetFilledPolysList(layer))
+                part.BooleanIntersection(disc)
+                area += part.Area() / 1e12
+        for item in list(board.GetTracks()) + [p for p in board.GetPads() if p.GetNumber()]:
+            if item.IsOnLayer(layer):
+                touch += item.GetEffectiveShape(layer).Collide(pcbnew.VECTOR2I(c.x, c.y), int(SCREW * 1e6))
+    report(area < 1e-6 and not touch, f"{ref}: {area:.2f} mm2 copper area and {touch} tracks, vias or pads within {SCREW} mm on the outer layers (limit 0)")
 print(f"       {len(vias)} vias, {sum(short(v.GetNetname()) == 'GND' for v in vias)} of them GND")
 
-# 5. power paths
+# 6. power paths
 def polygons(net, layer):
     out = []
     for zone in board.Zones():

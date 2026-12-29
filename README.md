@@ -2,7 +2,7 @@
 
 Board A: máy chẩn đoán Wi-Fi cầm tay cho robot (ESP32-S3, KiCad 10).
 
-Trạng thái: Cổng 4 đã duyệt, đã xuất file sản xuất rev 0.3. Chưa đặt hàng, chưa thử trên phần cứng.
+Trạng thái: Cổng 4 đã duyệt, đã xuất file sản xuất rev 0.4 (sửa đồng quanh lỗ bắt vít). Chưa đặt hàng, chưa thử trên phần cứng.
 
 - [Schematic (PDF)](outputs/schematic.pdf), [báo cáo ERC](outputs/erc.rpt)
 - [Yêu cầu và mâu thuẫn](docs/requirements.md)

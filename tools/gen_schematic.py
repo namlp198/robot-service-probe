@@ -14,7 +14,7 @@ from ksch import Library, Sheet, Str, dump, num, uid, G
 
 ROOT = Path(__file__).resolve().parent.parent
 PROJECT = "robot-service-probe"
-REV, DATE = "0.3", "2026-12-29"
+REV, DATE = "0.4", "2026-12-29"
 LIB = "service_probe"
 
 # value -> (footprint, manufacturer, MPN, LCSC, rating shown on the sheet)

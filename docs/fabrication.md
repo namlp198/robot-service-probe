@@ -1,6 +1,6 @@
-# File sản xuất, board A rev 0.3
+# File sản xuất, board A rev 0.4
 
-Xuất ngày 2026-12-29 sau khi duyệt Cổng 4. **Chưa đặt hàng, chưa gửi file cho ai.** Chưa phải bản "sẵn sàng sản xuất": xem mục 5.
+Xuất lại ngày 2026-12-29. **Không dùng bộ rev 0.3**: đồng GND nằm dưới đầu vít ([review.md](review.md)). BOM và vị trí lắp giống rev 0.3. **Chưa đặt hàng, chưa gửi file cho ai.** Chưa phải bản "sẵn sàng sản xuất": xem mục 5.
 
 ## 1. File trong `outputs/fab/`
 
@@ -50,6 +50,7 @@ Vẫn phải nhìn hình xem trước của JLCPCB trước khi xác nhận, nh�
 
 - Chưa thử trên phần cứng. Nên làm ít board trước, theo [bringup.md](bringup.md).
 - Tồn kho và giá phải kiểm lại trên JLCPCB. L1 (SRN6045TA-330M) lần xem gần nhất còn 231 con.
+- Vít M2.5: đầu vít, vòng đệm và trụ đỡ không quá **6 mm** đường kính.
 - Các rủi ro thiết kế: [review.md](review.md), [layout.md](layout.md) mục 7, [calculations.md](calculations.md) mục 3 và 10.
 
 ## 6. Xuất lại

@@ -14,6 +14,15 @@ Ngày 2026-12-29. Người review là một subagent mới, chỉ nhận mục 2
 
 Sau khi sửa, board được đi dây lại và chạy lại mọi kiểm tra. Bản đã sửa chưa được review độc lập lần hai.
 
+## Lỗi tìm thấy sau review: đồng dưới đầu vít
+
+Tìm thấy khi review board B, sửa ở rev 0.4. Trên rev 0.3, đồng GND hai mặt ngoài bắt đầu cách tâm lỗ H1–H4 chỉ 1.55 mm. Đầu vít kim loại có thể cạ qua lớp phủ và nối vỏ máy với GND, bỏ qua mạch RC giữa `SHELL` và GND.
+
+- Thêm vùng cấm đồng bán kính 3.2 mm quanh 4 lỗ, trên F.Cu và B.Cu. In1 và In2 giữ nguyên.
+- Bỏ 4 via GND ở mép và 2 via GND của C24 nằm trong vùng này; thêm 1 via cho C24, nên C24 vẫn có 2 via.
+- Mọi dây, pad và linh kiện khác giữ nguyên so với rev 0.3.
+- `checks/check_routing.py` có thêm phép kiểm này; nó báo lỗi trên rev 0.3 và đạt trên rev 0.4.
+
 ## Phần firmware phải làm cho lỗi 1
 
 Phần cứng tự đưa transceiver về standby khi: mất nguồn, nhấn RESET, U7 kéo EN, hoặc reset cấp lõi và cấp hệ thống (watchdog phần cứng). Các mức này reset cả GPIO (datasheet ESP32-S3, mục về reset: "Core Reset").

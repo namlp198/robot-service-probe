@@ -5,13 +5,13 @@
       "Application": "Pcbnew",
       "Version": "10.0.7"
     },
-    "CreationDate": "2026-12-29T14:14:14+07:00"
+    "CreationDate": "2026-12-29T15:56:57+07:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "robot-service-probe",
       "GUID": "726f626f-742d-4736-9572-766963652d70",
-      "Revision": "0.3"
+      "Revision": "0.4"
     },
     "Size": {
       "X": 80.1,
