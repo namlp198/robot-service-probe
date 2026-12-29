@@ -10289,7 +10289,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_PinHeader_1.27mm:PinHeader_2x07_P1.27mm_Vertical_SMD"
+		(property "Footprint" "service_probe:PinHeader_2x07_P1.27mm_Samtec_FTSH-107"
 			(at 309.88 198.12 0)
 			(hide yes)
 			(effects

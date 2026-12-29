@@ -513,7 +513,7 @@ def target_sheet(s):
 
     s.frame(97, 65, 157, 89, "J2: STDC14, BENCH USE ONLY (POWER FROM USB-C)")
     s.part("Connector:Conn_ST_STDC14", "J2", "FTSH-107-01-L-DV-K", 122, 78,
-           fp="Connector_PinHeader_1.27mm:PinHeader_2x07_P1.27mm_Vertical_SMD",
+           fp="service_probe:PinHeader_2x07_P1.27mm_Samtec_FTSH-107",
            fields=mpn("Samtec", "FTSH-107-01-L-DV-K", "C5307809",
                       "https://suddendocs.samtec.com/catalog_english/ftsh_smt.pdf"),
            texts={"Reference": (-4, -6.9, "left"), "Value": (0.8, -6.9, "left")})

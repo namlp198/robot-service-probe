@@ -300,7 +300,7 @@ Nguồn: Molex 43045-1600, drawing not obtained (CHƯA XÁC MINH), tr. -. Footpr
 
 ## J2: FTSH-107-01-L-DV-K
 
-Nguồn: ST UM2408 STDC14 table and brief 2.2; Samtec FTSH land pattern not obtained (CHƯA XÁC MINH), tr. -. Footprint: `Connector_PinHeader_1.27mm:PinHeader_2x07_P1.27mm_Vertical_SMD`
+Nguồn: ST UM2408 STDC14 table and brief 2.2; Samtec FTSH land pattern not obtained (CHƯA XÁC MINH), tr. -. Footprint: `service_probe:PinHeader_2x07_P1.27mm_Samtec_FTSH-107`
 
 | Chân | Datasheet | Symbol | Pad | |
 |---|---|---|---|---|

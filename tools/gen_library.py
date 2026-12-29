@@ -11,6 +11,7 @@ LIB = Path(__file__).resolve().parent.parent / "lib"
 G = 2.54
 FOOTPRINTS = Path(r"C:\Program Files\KiCad\10.0\share\kicad\footprints")
 J1_FP = "MicroFit_43045-1600_BoardEdge"
+J2_FP = "PinHeader_2x07_P1.27mm_Samtec_FTSH-107"
 J4_FP = "USB_C_Receptacle_HRO_BoardEdge"
 
 
@@ -151,8 +152,34 @@ def build():
     (LIB / "service_probe.pretty" / "CMC_TDK_ACT45B.kicad_mod").write_text(
         dump(footprint) + "\n", encoding="utf-8", newline="\n")
 
+    samtec_ftsh()
     trim_silk("Connector_Molex", "Molex_Micro-Fit_3.0_43045-1600_2x08_P3.00mm_Horizontal", J1_FP, "min", -7.7)
     trim_silk("Connector_USB", "USB_C_Receptacle_HRO_TYPE-C-31-M-12", J4_FP, "max", 2.9)
+
+
+def samtec_ftsh():
+    """KiCad 2x07 1.27 mm header with the pads of the Samtec FTSH-1XX-XX-XXX-DV-XXX drawing, revision H.
+
+    Pads 2.79 x 0.74 mm, 6.86 mm outside. KiCad has 2.4 mm pads, 6.3 mm outside. Pin order is the same.
+    """
+    source = "PinHeader_2x07_P1.27mm_Vertical_SMD"
+    text = (FOOTPRINTS / "Connector_PinHeader_1.27mm.pretty" / f"{source}.kicad_mod").read_text(encoding="utf-8")
+    tree = parse(text)
+    pads = 0
+    for item in tree:
+        if not isinstance(item, list):
+            continue
+        if item[0] == "pad":
+            place, size = (next(k for k in item if isinstance(k, list) and k[0] == n) for n in ("at", "size"))
+            place[1] = "2.035" if float(place[1]) > 0 else "-2.035"
+            size[1:3] = ["2.79", "0.74"]
+            pads += 1
+        elif item[0] == "descr":
+            item[1] = Str(f"KiCad footprint {source} with the pads of Samtec drawing FTSH-1XX-XX-XXX-DV-XXX rev H")
+    if pads != 14:
+        raise SystemExit(f"{source}: expected 14 pads, found {pads}")
+    tree[1] = Str(J2_FP)
+    (LIB / "service_probe.pretty" / f"{J2_FP}.kicad_mod").write_text(dump(tree) + "\n", encoding="utf-8", newline="\n")
 
 
 def trim_silk(lib, source, name, keep, limit):

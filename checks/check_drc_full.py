@@ -19,6 +19,7 @@ OFF_BY_DEFAULT = ("missing_courtyard", "track_not_centered_on_via", "tuning_prof
                   "footprint_filters_mismatch", "footprint_type_mismatch")
 # (check, reference): reason
 ACCEPTED = {
+    ("track_not_centered_on_via", "?"): "track turns inside the via pad, up to 0.15 mm from its centre; copper is joined",
     ("footprint_filters_mismatch", "JP1"): "jumper symbol on a 2.54 mm pin header, with a shunt",
     ("footprint_filters_mismatch", "JP2"): "jumper symbol on a 2.54 mm pin header, with a shunt",
     ("footprint_filters_mismatch", "U8"): "TI package DCK = SC-70-5 = SOT-353; the KiCad filter only lists other names",

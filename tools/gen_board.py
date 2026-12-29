@@ -4,6 +4,7 @@ Run with the Python that ships with KiCad:
   "C:\\Program Files\\KiCad\\10.0\\bin\\python.exe" tools/gen_board.py
 It builds the board from the schematic netlist and the PLACE table. It stops when
 the board already has tracks, so routing work is not lost, or when KiCad has it open.
+--discard-tracks overrides the first check; run tools/route_board.py afterwards.
 All coordinates are millimetres from the top left corner of the board.
 """
 import json
@@ -42,8 +43,8 @@ PLACE = {
     "R5": (57, 38.65, 270), "C12": (61.4, 38.55, 180), "C13": (61.4, 41.9, 180),
     # USB and 5 V source select
     "D3": (50, 10.7, 90), "R35": (53.3, 9.2, 180), "R36": (46.7, 9.2, 0), "C15": (53.3, 10.4, 180),
-    "R10": (57.4, 9.35, 0), "C16": (57.4, 7.25, 0), "C18": (55.6, 12, 0), "U4": (55.5, 14.5, 0),
-    "C14": (52.6, 14.9, 180), "R8": (54, 16.5, 0), "R9": (54, 17.6, 0), "C17": (48.7, 14.3, 0),
+    "R10": (57.1, 9.35, 0), "C16": (57.1, 7.25, 0), "C18": (55.6, 12.6, 0), "U4": (55.5, 15.05, 0),
+    "C14": (52.6, 15.5, 180), "R8": (54, 17.1, 0), "R9": (54, 18.2, 0), "C17": (48.7, 14.3, 0),
     "R37": (61.7, 7.1, 270), "R38": (62.97, 7.1, 270),
     # 3.3 V buck
     "U3": (50, 21, 0), "C20": (50, 23.3, 0), "C19": (49.3, 24.9, 0), "C21": (52, 18.7, 180),
@@ -302,7 +303,7 @@ def stackup_text():
 def main():
     if list(ROOT.glob("~*.lck")):
         sys.exit("KiCad has this project open; close it first")
-    if BOARD.exists() and "(segment" in BOARD.read_text(encoding="utf-8"):
+    if "--discard-tracks" not in sys.argv and BOARD.exists() and "(segment" in BOARD.read_text(encoding="utf-8"):
         sys.exit("the board has tracks; edit it in KiCad or with the routing script instead")
     board = pcbnew.CreateEmptyBoard()
     board.SetCopperLayerCount(4)
