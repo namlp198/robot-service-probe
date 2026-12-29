@@ -1,0 +1,55 @@
+# Check only (foundations/docs/RELEASE-BUILDS.md, type C): no package is built or uploaded.
+name: ci
+on:
+  pull_request:
+    branches: [develop, main, 'release/**']
+  push:
+    branches: [develop, main, 'release/**']
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container:
+      image: kicad/kicad:10.0.7
+      options: --user root
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends python3-yaml nodejs
+          mkdir -p "$HOME/.config/kicad/10.0"
+          cp /usr/share/kicad/template/sym-lib-table /usr/share/kicad/template/fp-lib-table "$HOME/.config/kicad/10.0/"
+      - name: Calculations
+        run: python3 checks/calc.py
+      - name: Netlist
+        run: python3 checks/check_netlist.py
+      - name: Netlist fault test
+        run: python3 checks/test_check_netlist.py
+      - name: ERC
+        run: python3 checks/check_erc_full.py
+      - name: BOM
+        run: python3 checks/check_bom.py
+      - name: Pins
+        run: python3 checks/check_pins.py
+      - name: DRC
+        run: python3 checks/check_drc_full.py
+      - name: Routing
+        run: python3 checks/check_routing.py
+      - name: Placement
+        run: python3 checks/check_placement.py
+      - name: Impedance
+        run: node checks/impedance.mjs
+      - name: Fabrication files
+        run: python3 checks/check_fab.py
