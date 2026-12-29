@@ -1,16 +1,16 @@
 1. 5 V buck, LM5164
   fsw = 396 kHz, L = 33 uH
   VIN  load  tON(ns)  dIL(A)  Ipk(A)  Iin(A)  P_IC(W)  P_L(W)  eff(%)  dT_IC(C)
-    9   0.5     1404   0.170    0.59   0.310     0.25    0.04    88.0        11
-    9   1.0     1404   0.170    1.09   0.675     0.90    0.17    79.3        39
+    9   0.5     1404   0.170    0.59   0.310     0.25    0.04    87.9        11
+    9   1.0     1404   0.170    1.09   0.675     0.90    0.17    79.2        39
   [PASS] tON at 9 V: 1404 ns > 50 ns
   [PASS] peak current at 9 V: 1.09 A < 1.25 A (min limit)
    12   0.5     1053   0.223    0.61   0.232     0.24    0.04    88.8        11
-   12   1.0     1053   0.223    1.11   0.502     0.85    0.17    81.3        37
+   12   1.0     1053   0.223    1.11   0.502     0.85    0.17    81.2        37
   [PASS] tON at 12 V: 1053 ns > 50 ns
   [PASS] peak current at 12 V: 1.11 A < 1.25 A (min limit)
    24   0.5      527   0.303    0.65   0.117     0.27    0.04    88.6        12
-   24   1.0      527   0.303    1.15   0.250     0.83    0.18    82.9        36
+   24   1.0      527   0.303    1.15   0.250     0.83    0.18    82.8        36
   [PASS] tON at 24 V: 527 ns > 50 ns
   [PASS] peak current at 24 V: 1.15 A < 1.25 A (min limit)
    48   0.5      263   0.343    0.67   0.061     0.36    0.05    85.9        16
@@ -55,4 +55,57 @@
   TDC: loop delay max 180 ns vs data sample point 400 ns; TDCO = 20 (50 MHz), 16 (40 MHz)
   SPI: 0.85*(40/2) = 17 MHz max; use 16 MHz (80 MHz / 5)
   FDCAN1 message RAM in use: 37 of 2560 words
+7. Soft start, Q2 = IRFR5410, C1 = 1 uF gate-source, C2 = 22 nF gate-drain, R1 = 100 kohm
+  VIN  9 V, VGS(th) 2 V: gate step 0.19 V, inrush 0.06 A, peak 0 W for 2.9 ms, output up after 26 ms
+  [PASS] inrush at 9 V: 0.06 A < 0.6 A
+  [PASS] SOA at 9 V: 0 W < 48 W (half of the curve)
+  VIN  9 V, VGS(th) 4 V: gate step 0.19 V, inrush 0.04 A, peak 0 W for 4.0 ms, output up after 62 ms
+  [PASS] inrush at 9 V: 0.04 A < 0.6 A
+  [PASS] SOA at 9 V: 0 W < 48 W (half of the curve)
+  VIN 24 V, VGS(th) 2 V: gate step 0.52 V, inrush 0.19 A, peak 4 W for 2.5 ms, output up after 9 ms
+  [PASS] inrush at 24 V: 0.19 A < 0.6 A
+  [PASS] SOA at 24 V: 4 W < 48 W (half of the curve)
+  VIN 24 V, VGS(th) 4 V: gate step 0.52 V, inrush 0.17 A, peak 4 W for 2.7 ms, output up after 19 ms
+  [PASS] inrush at 24 V: 0.17 A < 0.6 A
+  [PASS] SOA at 24 V: 4 W < 48 W (half of the curve)
+  VIN 48 V, VGS(th) 2 V: gate step 1.03 V, inrush 0.39 A, peak 16 W for 2.4 ms, output up after 4 ms
+  [PASS] inrush at 48 V: 0.39 A < 0.6 A
+  [PASS] SOA at 48 V: 16 W < 48 W (half of the curve)
+  VIN 48 V, VGS(th) 4 V: gate step 1.03 V, inrush 0.38 A, peak 16 W for 2.5 ms, output up after 9 ms
+  [PASS] inrush at 48 V: 0.38 A < 0.6 A
+  [PASS] SOA at 48 V: 16 W < 48 W (half of the curve)
+  VIN 60 V, VGS(th) 2 V: gate step 1.29 V, inrush 0.50 A, peak 26 W for 2.3 ms, output up after 4 ms
+  [PASS] 60 V hot plug keeps Q2 off, VGS(th) 2 V: 1.29 V < 2.0 V
+  [PASS] inrush at 60 V: 0.50 A < 0.6 A
+  [PASS] SOA at 60 V: 26 W < 48 W (half of the curve)
+  VIN 60 V, VGS(th) 4 V: gate step 1.29 V, inrush 0.48 A, peak 25 W for 2.4 ms, output up after 7 ms
+  [PASS] 60 V hot plug keeps Q2 off, VGS(th) 4 V: 1.29 V < 2.0 V
+  [PASS] inrush at 60 V: 0.48 A < 0.6 A
+  [PASS] SOA at 60 V: 25 W < 48 W (half of the curve)
+  Steady VGS: 9 V at 9 V, 12.7 V max from 13 V up (limit 20 V)
+8. USB hot plug, 5.25 V source, 1 m cable
+  L = 0.5 uH: peak 7.13 V without R10, 5.25 V with R10
+  [PASS] VBUS peak at 0.5 uH: 5.25 V < 6 V (TPS2116)
+  L = 1.0 uH: peak 7.83 V without R10, 5.29 V with R10
+  [PASS] VBUS peak at 1.0 uH: 5.29 V < 6 V (TPS2116)
+  L = 2.0 uH: peak 8.45 V without R10, 5.64 V with R10
+9. LM5164 feedback and ripple network
+  [PASS] 5 V output range, 1 % resistors: 4.85-5.15 V
+  [PASS] CA large enough: 3.3 nF >= 0.67 nF
+  [PASS] FB ripple at 9 V: 17 mV >= 12 mV
+  [PASS] FB ripple at 24 V: 30 mV >= 12 mV
+  [PASS] FB ripple at 48 V: 34 mV >= 12 mV
+  CB gives 47 us settling
+10. 40 MHz crystal, X322540MMB4SI, MCP2518FD oscillator
+  load 8.8 pF with 15 pF + 2.5 pF stray (specified 10 pF)
+  worst case: ESR 40 ohm, C0 3.0 pF: gain margin 1.5
+  [PASS] oscillation condition, worst case: gm 2040 > 1395 uA/V
+  typical (assumed): ESR 20 ohm, C0 1.5 pF: gain margin 3.8
+  [PASS] oscillation condition, typical (assumed): gm 2040 > 531 uA/V
+  Usual target is 5; test start-up on the first boards (docs/parts.md)
+11. Enable logic levels
+  [PASS] EN low level through R12: 0.15 V < 0.82 V
+  [PASS] BUS_EN pull-up current below TPS3808 VPOR limit: 13 uA < 15 uA
+  [PASS] BSS138 fully on: gate 3.3 V, VGS(th) max 1.6 V
+  C26, R11: EN time constant 10 ms after the 200 ms of U7
 RESULT: all checks pass

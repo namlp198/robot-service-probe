@@ -1,6 +1,6 @@
 # Yêu cầu và các điểm mâu thuẫn
 
-Nguồn: đề bài `esp32-swd-probe-kicad-prompt.md`. File này không chép lại đề bài, chỉ ghi phần đã kiểm chứng, phần sai lệch và phần cần quyết định. Trạng thái: chờ Cổng 1.
+Nguồn: đề bài `esp32-swd-probe-kicad-prompt.md`. File này không chép lại đề bài, chỉ ghi phần đã kiểm chứng, phần sai lệch và phần cần quyết định. Cổng 1 đã duyệt: J1 phương án A, CAN_STB = PC7, PLUG_DET = PB15.
 
 ## 1. Mâu thuẫn, cần quyết định
 

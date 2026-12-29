@@ -1,0 +1,325 @@
+(kicad_sch
+	(version 20250610)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "a3a59313-9564-5579-8021-6bad5b20755f")
+	(paper "A4")
+	(title_block
+		(title "Robot service probe - Overview")
+		(date "2026-12-29")
+		(rev "0.1")
+		(comment 1 "Board A. USE J1 OR J2, NOT BOTH. 3.3 V targets only.")
+	)
+	(lib_symbols)
+	(text "ROBOT SERVICE PROBE - BOARD A"
+		(exclude_from_sim no)
+		(at 35.56 22.86 0)
+		(effects
+			(font
+				(size 3 3)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "37f516e7-18f6-577e-aadd-f176a81f62c1")
+	)
+	(text "Nets that cross sheets are global labels. Part choice: docs/parts.md. Pin tables: docs/pin-crosscheck.md."
+		(exclude_from_sim no)
+		(at 35.56 33.02 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "9c1847b1-031a-5990-bb43-4cb534c89f28")
+	)
+	(text "USE J1 OR J2, NOT BOTH\n3.3 V TARGET ONLY\nDISABLE MOTOR POWER BEFORE DEBUG"
+		(exclude_from_sim no)
+		(at 35.56 142.24 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "cc8d90f7-fad1-5565-b9eb-7ec27f0b128a")
+	)
+	(text "This tool is not a safety function and does not replace the E-stop."
+		(exclude_from_sim no)
+		(at 35.56 162.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "a6685189-fea8-5ed6-acfc-371a7d48e6bf")
+	)
+	(sheet
+		(at 35.56 50.8)
+		(size 60.96 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0)
+		)
+		(uuid "350b26bc-45c1-5ad6-bde9-72222bde52ce")
+		(property "Sheetname" "Power"
+			(at 35.56 50.038 0)
+			(effects
+				(font
+					(size 1.8 1.8)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 35.56 74.168 0)
+			(effects
+				(font
+					(size 1.8 1.8)
+				)
+				(justify left bottom)
+			)
+		)
+		(instances
+			(project "robot-service-probe"
+				(path "/a3a59313-9564-5579-8021-6bad5b20755f"
+					(page "2")
+				)
+			)
+		)
+	)
+	(text "VIN 9-48 V, 5 V, USB, 3.3 V"
+		(exclude_from_sim no)
+		(at 38.1 53.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "8b5e8e8c-2377-50a0-b0fb-d1aab29405c5")
+	)
+	(sheet
+		(at 116.84 50.8)
+		(size 60.96 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0)
+		)
+		(uuid "9e644693-7ae9-56a9-9fa9-6fdc9731dc95")
+		(property "Sheetname" "ESP32"
+			(at 116.84 50.038 0)
+			(effects
+				(font
+					(size 1.8 1.8)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "esp32.kicad_sch"
+			(at 116.84 74.168 0)
+			(effects
+				(font
+					(size 1.8 1.8)
+				)
+				(justify left bottom)
+			)
+		)
+		(instances
+			(project "robot-service-probe"
+				(path "/a3a59313-9564-5579-8021-6bad5b20755f"
+					(page "3")
+				)
+			)
+		)
+	)
+	(text "Module, reset, series resistors"
+		(exclude_from_sim no)
+		(at 119.38 53.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "169814c7-8878-51b3-8ced-95294570573d")
+	)
+	(sheet
+		(at 198.12 50.8)
+		(size 60.96 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0)
+		)
+		(uuid "40e2bc01-3247-5364-9cdf-247dd4407d6b")
+		(property "Sheetname" "Target interface"
+			(at 198.12 50.038 0)
+			(effects
+				(font
+					(size 1.8 1.8)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "target.kicad_sch"
+			(at 198.12 74.168 0)
+			(effects
+				(font
+					(size 1.8 1.8)
+				)
+				(justify left bottom)
+			)
+		)
+		(instances
+			(project "robot-service-probe"
+				(path "/a3a59313-9564-5579-8021-6bad5b20755f"
+					(page "4")
+				)
+			)
+		)
+	)
+	(text "J1, J2, bus switch, NRST, ESD"
+		(exclude_from_sim no)
+		(at 200.66 53.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "4158ee08-068c-56de-8ab6-6191ef046cab")
+	)
+	(sheet
+		(at 35.56 91.44)
+		(size 60.96 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0)
+		)
+		(uuid "d01c3568-7d4b-5520-96fb-cf17abb8ccba")
+		(property "Sheetname" "CAN"
+			(at 35.56 90.678 0)
+			(effects
+				(font
+					(size 1.8 1.8)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "can.kicad_sch"
+			(at 35.56 114.808 0)
+			(effects
+				(font
+					(size 1.8 1.8)
+				)
+				(justify left bottom)
+			)
+		)
+		(instances
+			(project "robot-service-probe"
+				(path "/a3a59313-9564-5579-8021-6bad5b20755f"
+					(page "5")
+				)
+			)
+		)
+	)
+	(text "MCP2518FD, TCAN3413, termination"
+		(exclude_from_sim no)
+		(at 38.1 93.98 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "830f4598-2848-505e-ada0-46253a43311e")
+	)
+	(sheet
+		(at 116.84 91.44)
+		(size 60.96 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0)
+		)
+		(uuid "42a442dd-c528-58db-b878-9c69cfac07e6")
+		(property "Sheetname" "USB and UI"
+			(at 116.84 90.678 0)
+			(effects
+				(font
+					(size 1.8 1.8)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "usb_ui.kicad_sch"
+			(at 116.84 114.808 0)
+			(effects
+				(font
+					(size 1.8 1.8)
+				)
+				(justify left bottom)
+			)
+		)
+		(instances
+			(project "robot-service-probe"
+				(path "/a3a59313-9564-5579-8021-6bad5b20755f"
+					(page "6")
+				)
+			)
+		)
+	)
+	(text "USB-C, buttons, LEDs"
+		(exclude_from_sim no)
+		(at 119.38 93.98 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "e857bce6-60a6-5e47-85b5-acdc3815e1f0")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)

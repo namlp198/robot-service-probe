@@ -13,7 +13,7 @@
 | Chọn nguồn 5 V / USB | TPS2116DRLR | 2.5 A, chặn dòng ngược, ưu tiên VIN1 (tr. 1, 6). Chịu tối đa 6 V | C3235557 / 21207 / 0.38 | [TI](https://www.ti.com/lit/ds/symlink/tps2116.pdf) |
 | Cầu chì | 045201.5MRL | 1.5 A chậm, 125 V DC, cắt 50 A | C151122 / 4777 / 0.33 | [Littelfuse, bản RS](https://docs.rs-online.com/de6f/0900766b8002c943.pdf) |
 | TVS VIN | SMCJ60CA | VRWM 60 V, VBR 66.7–73.7 V, kẹp 96.8 V ở 15.5 A | C511910 / 7037 / 0.20 | [Bourns](https://www.bourns.com/docs/Product-Datasheets/SMCJ.pdf) |
-| MOSFET P ×2 | ZXMP10A18GTA | −100 V, VGS ±20 V, 190 mΩ ở −6 V | C154718 / **12** / 1.66 | [Diodes](https://www.diodes.com/assets/Datasheets/ZXMP10A18G.pdf) |
+| MOSFET P ×2 (Q1, Q2) | IRFR5410TRPBF | −100 V, VGS ±20 V, 205 mΩ ở −10 V, DPAK. Thay ZXMP10A18GTA, xem mục 5 | C3018 | [Infineon](https://www.infineon.com/dgdl/irfr5410pbf.pdf?fileId=5546d462533600a40153563296ee20e8) |
 | Bus switch | SN74CBTLV3245APWR | Ioff khi VCC = 0; Ron tối đa 7 Ω ở VI = 0 và 15 Ω ở VI = 2.4 V, VCC = 3 V (tr. 7) | C7156 / 1815 / 0.64 | [TI](https://www.ti.com/lit/ds/symlink/sn74cbtlv3245a.pdf) |
 | Giám sát VTREF | TPS3808G30DBVR | Ngưỡng 2.79 V ±1.5 %, SENSE 0–6.5 V không phụ thuộc VDD (tr. 3, 5, 6) | C189211 / 11260 / 0.85 | [TI](https://www.ti.com/lit/ds/symlink/tps3808.pdf) |
 | Giám sát 3V3 | TLV803EA29DBZR | 2.93 V, cực máng hở, trễ 200 ms | C1852114 / 2088 / 0.44 | [TI](https://www.ti.com/lit/ds/symlink/tlv803e.pdf), chung với TLV809E |
@@ -23,13 +23,20 @@
 | ESD CAN | ESD2CANFD24DBZR | ±24 V, 2.5 pF (tối đa 4.2 pF, tr. 6) | C20345391 / 2409 / 0.18 | [TI, bản -Q1](https://www.ti.com/lit/ds/symlink/esd2can24-q1.pdf) |
 | ESD tín hiệu ×2 | TPD4E05U06DQAR | VRWM 5.5 V, khoảng 0.5 pF | C138714 / 93527 / 0.08 | [TI](https://www.ti.com/lit/ds/symlink/tpd4e05u06.pdf) |
 | ESD USB | USBLC6-2SC6 | USB 2.0 | C2687116 / 134639 / 0.05 | [ST](https://www.st.com/resource/en/datasheet/usblc6-2.pdf) |
-| MOSFET N cho OE# | BSS138 | VGS(th) 0.5–1.5 V | C7420339 / 508262 / 0.03 | [Diodes](https://www.diodes.com/assets/Datasheets/ds30144.pdf) |
-| USB-C | TYPE-C-31-M-12 | Có footprint KiCad | C165948 / 193486 / 0.19 | `CHƯA XÁC MINH` |
-| Thạch anh 40 MHz | X322540MPB4SI | 3225, ±10 ppm, 15 pF | C9010 / 80172 / 0.11 | `CHƯA XÁC MINH` |
+| MOSFET N cho OE# | BSS138 (hãng R+O) | VGS(th) 0.8–1.6 V | C7420339 / 508262 / 0.03 | [R+O](https://www.lcsc.com/datasheet/C7420339.pdf) |
+| USB-C | TYPE-C-31-M-12 (HRO) | Có footprint KiCad; bảng chân đã đối chiếu | C165948 / 193486 / 0.19 | [LCSC](https://www.lcsc.com/datasheet/C165948.pdf) |
+| Thạch anh 40 MHz | X322540MMB4SI (YXC) | 3225, 10 pF, ESR ≤ 40 Ω. Thay loại 15 pF, xem mục 5 | C5210647 | [LCSC](https://www.lcsc.com/datasheet/C5210647.pdf) |
+| Cuộn chống nhiễu CAN (không lắp) | ACT45B-510-2P-TL003 | Hai cuộn 1–4, 2–3 | C76584 | [TDK](https://product.tdk.com/system/files/dam/doc/product/emc/emc/cmf_cmc/catalog/cmf_automotive_signal_act45b_en.pdf) |
+| Cuộn cảm 3.3 V | SWPA4030S3R9MT (Sunlord) | 3.9 µH, 3 A | C96899 | `CHƯA XÁC MINH` |
+| Zener cổng | BZT52C12 (GOODWORK) | 12 V, giới hạn VGS | C2932744 | [LCSC](https://www.lcsc.com/datasheet/C2932744.pdf) |
+| Tụ hóa VIN | RVT2A100M0607 (ROQANG) | 10 µF, 100 V | C72482 | [LCSC](https://www.lcsc.com/datasheet/C72482.pdf) |
+| J1 trên board | Molex 43045-1600 | Micro-Fit 2×8, dây ra vỏ: [j1-harness.md](j1-harness.md) | C277731 | Bản vẽ `CHƯA XÁC MINH` |
+| J2 STDC14 | Samtec FTSH-107-01-L-DV-K | 1.27 mm, 2×7 | C5307809 | [Samtec](https://suddendocs.samtec.com/catalog_english/ftsh_smt.pdf); kích thước pad `CHƯA XÁC MINH` |
+| Nút bấm | TS-1187A-B-A-B (XKB) | Pad 1-1 và 2-2 đã đối chiếu | C318884 | [LCSC](https://www.lcsc.com/datasheet/C318884.pdf) |
 
 Cầu chì: I²t 3.65 A²s đọc từ bảng bị lệch cột, cần đối chiếu lại bản gốc của Littelfuse.
 
-MOSFET P: chỉ còn 12 con. Ứng viên thay thế CJT03P10 (SOT-223, C22396827, tồn 16610) `CHƯA XÁC MINH`. Cần chốt trước Cổng 2.
+Mã của mọi tụ, LED và header nằm trong trường `MPN` của schematic. Điện trở và tụ nhỏ dùng giá trị chung, sẽ gán mã khi lập BOM ở Giai đoạn 4.
 
 ## 2. Controller CAN FD: hai phương án
 
@@ -64,12 +71,20 @@ Giá lấy từ kết quả tìm kiếm của nhà phân phối, chưa mở tran
 
 Phương án C chưa chắc vừa cạnh 45 mm: loại kín nước tương tự của Amphenol (MDB-A26PE-860, chân thẳng) có mặt bích rộng 47.7 mm ([bản vẽ](https://nonprod.docs.rs-online.com/1b7a/0900766b80fae0a7.pdf)). Chưa có bản vẽ kích thước 26 chân của EDAC.
 
-**Đề xuất A:** áp và số lần cắm đã xác minh, khóa nhanh, chịu rung. Đổi lại phải có dây từ vỏ vào board. Chọn C nếu ưu tiên hàn thẳng lên board, nhưng phải nới cạnh ngắn hoặc xác nhận được kích thước.
+**Đã duyệt A ở Cổng 1.** Lý do: áp và số lần cắm đã xác minh, khóa nhanh, chịu rung. Đổi lại phải có dây từ vỏ vào board. Chọn C nếu ưu tiên hàn thẳng lên board, nhưng phải nới cạnh ngắn hoặc xác nhận được kích thước.
 
 Cả ba đều không có tài liệu nào cho thấy chân GND tiếp xúc trước. Cắm nóng dựa vào khởi động mềm và ESD. Phoenix ghi rõ không cắm rút khi đang có tải.
 
 ## 4. Thư viện KiCad 10.0.7
 
 - Có sẵn symbol: LM5164DDA, MCP2518FD, TPS2116DRL, AP63203WU, 74LVC1G07, TPS3808, TPD4E05U06, USBLC6-2, ESP32-S3-WROOM-1 (dùng với footprint -1U).
-- Phải tự vẽ symbol: SN74CBTLV3245A, TCAN3413, và có thể ZXMP10A18G, TLV803E, ESD2CANFD24.
-- Bảng đối chiếu chân datasheet ↔ symbol ↔ pad sẽ lập ở Giai đoạn 2, trước khi vẽ dây.
+- Tự vẽ trong `lib/service_probe.kicad_sym`: SN74CBTLV3245A, TCAN3413, TLV803E, ESD2CANFD24, ACT45B, IRFR5410, MCP2518FD (vỏ SOIC), J1. Footprint tự vẽ: ACT45B.
+- Bảng đối chiếu chân datasheet ↔ symbol ↔ pad: [pin-crosscheck.md](pin-crosscheck.md).
+
+## 5. Thay đổi so với Cổng 1
+
+| Linh kiện | Ở Cổng 1 | Bây giờ | Lý do |
+|---|---|---|---|
+| Q1, Q2 | ZXMP10A18GTA | IRFR5410TRPBF | Datasheet cũ ghi "not recommended for new design", chỉ còn 12 con |
+| Y1 | X322540MPB4SI, 15 pF | X322540MMB4SI, 10 pF | Loại 15 pF cần gm khoảng 3.3 mA/V, MCP2518FD chỉ bảo đảm 2.04 mA/V |
+| Q3 | Datasheet Diodes | Datasheet R+O | C7420339 là hàng R+O, không phải Diodes |

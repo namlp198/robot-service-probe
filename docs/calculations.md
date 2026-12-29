@@ -35,7 +35,7 @@ Cổng USB chỉ bảo đảm 500 mA ở 5 V khi máy tính không cho phép dò
 
 ## 4. Dòng cắm nóng
 
-Tụ vào hiệu dụng khoảng 14 µF, năng lượng 16 mJ ở 48 V. Không có khởi động mềm, I²t tối đa 0.074 A²s, cầu chì chịu 3.65 A²s nên không đứt. Khởi động mềm vẫn cần để bảo vệ tiếp điểm: giới hạn 0.5 A, mất 1.3 ms ở 48 V. Vùng an toàn (SOA) của MOSFET sẽ kiểm ở Giai đoạn 2.
+Tụ vào hiệu dụng khoảng 14 µF, năng lượng 16 mJ ở 48 V. Không có khởi động mềm, I²t tối đa 0.074 A²s, cầu chì chịu 3.65 A²s nên không đứt. Khởi động mềm vẫn cần để bảo vệ tiếp điểm: giới hạn 0.5 A, mất 1.3 ms ở 48 V. Kiểm MOSFET ở mục 7.
 
 ## 5. Bảng cho phép bus switch
 
@@ -64,3 +64,29 @@ Các số là prescaler / Seg1 / Seg2, SJW bằng Seg2.
 - Trễ vòng transceiver tối đa 180 ns, điểm mẫu data ở 400 ns. Vẫn bật TDC.
 - **SPI tối đa 17 MHz**, dùng 16 MHz (80 MHz / 5).
 - FDCAN1 dùng 37 word Message RAM trên SFF, 9 word trên MFF. FDCAN2 đặt `MessageRAMOffset` từ 37 trở lên; đề xuất 128 để chừa chỗ.
+
+## 7. Khởi động mềm (Q2 = IRFR5410)
+
+C1 1 µF giữa cổng và nguồn, C2 22 nF giữa cổng và máng, R1 100 kΩ, zener D2 12 V.
+
+| VIN | Dòng nạp đỉnh | Công suất đỉnh | Thời gian |
+|---|---|---|---|
+| 24 V | 0.19 A | 4 W | 2.5 ms |
+| 48 V | 0.39 A | 16 W | 2.4 ms |
+| 60 V | 0.50 A | 26 W | 2.3 ms |
+
+- Vùng an toàn (SOA) đọc từ đồ thị: khoảng 2 A ở 48 V trong 10 ms, tức 96 W. Dùng tới 26 W. Đồ thị cho vỏ ở 25 °C.
+- Cắm nóng 60 V chỉ đẩy VGS lên 1.29 V, dưới ngưỡng nhỏ nhất 2 V, nên Q2 không bật nhầm.
+
+## 8. Cắm nóng USB
+
+Không có R10, VBUS có thể vọt tới 7.8 V với dây 1 µH, vượt giới hạn 6 V của TPS2116. Có R10 (1 Ω) nối tiếp C16: 5.29 V. Giả định: C16 còn 6 µF ở 5 V, trở nguồn và dây 0.15 Ω.
+
+## 9. Hồi tiếp LM5164
+
+- Ngõ ra 4.85–5.15 V với điện trở 1 %.
+- Gợn ở chân FB 17 mV (9 V), 30 mV (24 V), 34 mV (48 V); cần từ 12 mV.
+
+## 10. Thạch anh 40 MHz
+
+**Dư ít.** Trường hợp xấu nhất gm chỉ gấp 1.5 lần mức cần; điển hình khoảng 3.8 lần (giả định ESR 20 Ω). Thông lệ là 5 lần. Phải đo khởi động ở nhiệt độ thấp và cao trên board đầu tiên; R27 (0 Ω) để chỉnh.

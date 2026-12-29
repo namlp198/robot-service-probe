@@ -1,0 +1,379 @@
+# Expected connections of board A (robot-service-probe).
+#
+# Written by hand from section 2 of the brief and from the datasheet pin tables,
+# BEFORE the schematic was drawn. It is never generated from the schematic, and
+# the schematic is never generated from it. When the two disagree, find out which
+# one is wrong; do not copy one onto the other.
+#
+# Pin format: REF.PIN, where PIN is the number printed in the datasheet.
+
+project: robot-service-probe
+
+# ---------------------------------------------------------------------------
+# Tables copied from the brief. The checker resolves them by pin NAME, so a wrong
+# number in the module symbol is also found.
+# ---------------------------------------------------------------------------
+
+# Section 2.1: net -> GPIO number of U1 (ESP32-S3-WROOM-1U-N16R2)
+gpio:
+  ref: U1
+  map:
+    ESP_SWDIO: 11
+    ESP_SWCLK: 12
+    ESP_SWO: 9
+    ESP_NRST: 13
+    ESP_UART_TX: 17
+    ESP_UART_RX: 18
+    ESP_BOOT0: 7
+    CAN_SCK: 4
+    CAN_MOSI: 5
+    CAN_MISO: 15
+    CAN_CS: 16
+    CAN_INT: 2
+    ARM_BTN: 6
+    VTREF_ADC: 1
+    BUS_EN_STAT: 8
+    LED_STATUS: 21
+    LED_LINK: 47
+    LED_ARMED: 48
+    USB_DN: 19
+    USB_DP: 20
+    BOOT_BTN: 0
+    U0TXD: 43
+    U0RXD: 44
+    TP_IO10: 10
+    TP_IO14: 14
+
+# Section 2.2, J1: contact in the brief -> [header pin on board A, net]
+service_port:
+  ref: J1
+  map:
+    P1: [1, VIN]
+    P2: [9, GND]
+    "1": [3, CANH]
+    "2": [11, CANL]
+    "3": [2, GND]
+    "4": [5, T_VCP_RX]      # UART into the target
+    "5": [13, T_VCP_TX]     # UART out of the target
+    "6": [4, GND]
+    "7": [8, T_SWDIO]
+    "8": [7, GND]
+    "9": [16, T_SWCLK]
+    "10": [15, GND]
+    "11": [6, T_SWO]
+    "12": [14, T_NRST]
+    "13": [12, VTREF]
+    "14": [10, GND]         # PLUG_DET is tied to GND inside board A
+
+# ---------------------------------------------------------------------------
+# Exact membership. Every pin of every part with three or more pins, every test
+# point and every connector is here or under "unconnected". Two-pin parts are
+# below. A pin that is in the netlist but not in this file is an error.
+# ---------------------------------------------------------------------------
+nets:
+  # --- power path (2.4) ---
+  VIN: [J1.1, TP1.1]
+  VIN_F: [Q1.2]                                  # after the fuse; Q1 drain faces the input
+  VIN_MID: [Q1.3, Q2.3]                          # sources together
+  PGATE: [Q1.1, Q2.1]
+  VIN_P: [Q2.2, U2.2]
+  BUCK_UVLO: [U2.3]
+  BUCK_RON: [U2.4]
+  BUCK_FB: [U2.5]
+  BUCK_BST: [U2.7]
+  BUCK_SW: [U2.8]
+  BUCK_RAMP: []
+  5V_BUCK: [U4.3, U4.5]                          # VIN1 and MODE: priority mode
+  MUX_PR1: [U4.4]
+  VBUS: [U4.6, J4.A4, J4.A9, J4.B4, J4.B9, D3.5]
+  VBUS_DAMP: []
+  +5V: [U4.2, U4.7, U3.2, U3.3, TP2.1]
+  BUCK3_SW: [U3.5]
+  BUCK3_BST: [U3.6]
+  +3V3: [U3.1, TP3.1, U1.2, U5.20, U6.6, U7.3, U8.5, U9.14, U10.3, U10.5]
+  GND:
+    - J1.2
+    - J1.4
+    - J1.7
+    - J1.9
+    - J1.10
+    - J1.15
+    - J2.5
+    - J2.7
+    - J3.2
+    - J4.A1
+    - J4.A12
+    - J4.B1
+    - J4.B12
+    - J4.SH
+    - U1.1
+    - U1.40
+    - U1.41
+    - U2.1
+    - U2.9
+    - U3.4
+    - U4.1
+    - U5.9                                       # spare switch channel, both ends
+    - U5.10
+    - U5.11
+    - U6.2
+    - U7.1
+    - U8.3
+    - U9.7
+    - U10.2
+    - D3.2
+    - D4.3
+    - D4.8
+    - D5.3
+    - D5.8
+    - D6.3
+    - Q3.2
+    - Y1.2
+    - Y1.4
+    - TP5.1
+    - TP17.1
+
+  # --- ESP32 (2.1) ---
+  ESP_EN: [U1.3]
+  PG_3V3_N: [U7.2, U6.3]
+  ESP_SWDIO: [U1.19]
+  ESP_SWCLK: [U1.20]
+  ESP_SWO: [U1.17, U5.4]
+  ESP_NRST: [U1.21, U8.2]
+  ESP_UART_TX: [U1.10]
+  ESP_UART_RX: [U1.11, U5.7]
+  ESP_BOOT0: [U1.7, U5.8]
+  CAN_SCK: [U1.4, U9.10]
+  CAN_MOSI: [U1.5, U9.11]
+  CAN_MISO: [U1.8, U9.12]
+  CAN_CS: [U1.9, U9.13]
+  CAN_INT: [U1.38, U9.4]
+  ARM_BTN: [U1.6, SW3.2]
+  VTREF_ADC: [U1.39]
+  BUS_EN_STAT: [U1.12]
+  LED_STATUS: [U1.23]
+  LED_LINK: [U1.24]
+  LED_ARMED: [U1.25]
+  USB_DN: [U1.13]
+  USB_DP: [U1.14]
+  BOOT_BTN: [U1.27, SW1.2]
+  U0TXD: [U1.37, TP15.1]
+  U0RXD: [U1.36, TP16.1]
+  TP_IO10: [U1.18, TP13.1]
+  TP_IO14: [U1.22, TP14.1]
+
+  # --- probe side of the bus switch, after the 33 ohm resistors (2.3) ---
+  SWDIO_A: [U5.2]
+  SWCLK_A: [U5.3]
+  NRST_A: [U5.5, U8.4]
+  UART_TX_R: [JP1.1]
+  UART_TX_A: [JP1.2, U5.6]
+
+  # --- target side (2.2) ---
+  T_SWDIO: [U5.18, J1.8, J2.4, D4.1, TP6.1]
+  T_SWCLK: [U5.17, J1.16, J2.6, D4.2, TP7.1]
+  T_SWO: [U5.16, J1.6, J2.8, D4.4, TP8.1]
+  T_NRST: [U5.15, J1.14, J2.12, D4.5, TP9.1]
+  T_VCP_RX: [U5.14, J1.5, J2.13, D5.1]
+  T_VCP_TX: [U5.13, J1.13, J2.14, D5.2]
+  VTREF: [U6.5, J1.12, J2.3, D5.4, TP4.1]
+  BOOT0_SW: [U5.12]
+  T_BOOT0: [J3.1, D5.5]
+  GNDDETECT: [J2.11, TP12.1]
+
+  # --- hardware enable (2.3) ---
+  TPS_CT: [U6.4]
+  BUS_EN: [U6.1, Q3.1, JP2.1]
+  OE_N: [Q3.3, U5.19]
+
+  # --- CAN FD (2.7) ---
+  CAN_TXD: [U9.1, U10.1]
+  CAN_RXD: [U9.2, U10.4]
+  CAN_STB: [U9.9, U10.8]
+  CAN_INT1: [U9.8]
+  OSC1: [U9.6, Y1.1]
+  OSC2: [U9.5]
+  OSC2_X: [Y1.3]
+  CANH_X: [U10.7, L3.1]
+  CANL_X: [U10.6, L3.2]
+  CANH: [L3.4, J1.3, D6.1, TP10.1]
+  CANL: [L3.3, J1.11, D6.2, TP11.1]
+  TERM_H: []
+  TERM_L: []
+  TERM_MID: []
+
+  # --- USB-C and user interface ---
+  USB_CC1: [J4.A5]
+  USB_CC2: [J4.B5]
+  USB_DP_C: [J4.A6, J4.B6, D3.1, D3.6]
+  USB_DN_C: [J4.A7, J4.B7, D3.3, D3.4]
+  LED_STATUS_A: []
+  LED_LINK_A: []
+  LED_ARMED_A: []
+
+# ---------------------------------------------------------------------------
+# Two-pin parts without polarity: REF: [value, net, net]
+# ---------------------------------------------------------------------------
+two_pin:
+  # Power
+  F1: [045201.5MRL, VIN, VIN_F]
+  D1: [SMCJ60CA, VIN_F, GND]
+  R1: [100k, PGATE, GND]
+  C1: [1u, VIN_MID, PGATE]
+  C2: [22n, PGATE, VIN_P]
+  C4: [2.2u, VIN_P, GND]
+  C5: [2.2u, VIN_P, GND]
+  C6: [2.2u, VIN_P, GND]
+  C7: [2.2u, VIN_P, GND]
+  C8: [100n, VIN_P, GND]
+  R2: [432k, VIN_P, BUCK_UVLO]
+  R3: [100k, BUCK_UVLO, GND]
+  R4: [31.6k, BUCK_RON, GND]
+  C9: [2.2n, BUCK_BST, BUCK_SW]
+  L1: [33u, BUCK_SW, 5V_BUCK]
+  R5: [100k, BUCK_SW, BUCK_RAMP]
+  C10: [3.3n, BUCK_RAMP, 5V_BUCK]
+  C11: [100p, BUCK_RAMP, BUCK_FB]
+  R6: [158k, 5V_BUCK, BUCK_FB]
+  R7: [49.9k, BUCK_FB, GND]
+  C12: [22u, 5V_BUCK, GND]
+  C13: [22u, 5V_BUCK, GND]
+  R8: [330k, 5V_BUCK, MUX_PR1]
+  R9: [100k, MUX_PR1, GND]
+  C14: [1u, 5V_BUCK, GND]
+  C15: [100n, VBUS, GND]
+  R10: ["1", VBUS, VBUS_DAMP]
+  C16: [10u, VBUS_DAMP, GND]
+  C17: [100u, +5V, GND]
+  C18: [22u, +5V, GND]
+  C19: [10u, +5V, GND]
+  C20: [100n, +5V, GND]
+  C21: [100n, BUCK3_BST, BUCK3_SW]
+  L2: [3.9u, BUCK3_SW, +3V3]
+  C22: [22u, +3V3, GND]
+  C23: [22u, +3V3, GND]
+  # ESP32
+  C24: [22u, +3V3, GND]
+  C25: [100n, +3V3, GND]
+  R11: [10k, +3V3, ESP_EN]
+  C26: [1u, ESP_EN, GND]
+  R12: ["470", ESP_EN, PG_3V3_N]
+  C27: [100n, +3V3, GND]
+  R13: ["33", ESP_SWDIO, SWDIO_A]
+  R14: ["33", ESP_SWCLK, SWCLK_A]
+  R15: ["33", ESP_UART_TX, UART_TX_R]
+  # Target interface
+  C28: [100n, +3V3, GND]
+  C29: [100n, +3V3, GND]
+  R16: [100k, +3V3, TPS_CT]
+  R17: [100k, +3V3, BUS_EN]
+  R18: [10k, +3V3, OE_N]
+  R19: [10k, BUS_EN, BUS_EN_STAT]
+  C30: [100n, +3V3, GND]
+  R20: [10k, +3V3, ESP_NRST]
+  R21: [10k, ESP_BOOT0, GND]
+  R22: [1k, BOOT0_SW, T_BOOT0]
+  R23: [100k, +3V3, ESP_SWO]
+  R24: [100k, +3V3, ESP_UART_RX]
+  R25: [100k, VTREF, VTREF_ADC]
+  R26: [100k, VTREF_ADC, GND]
+  C31: [100n, VTREF_ADC, GND]
+  # CAN
+  C32: [100n, +3V3, GND]
+  C33: [1u, +3V3, GND]
+  C34: [15p, OSC1, GND]
+  C35: [15p, OSC2_X, GND]
+  R27: ["0", OSC2, OSC2_X]
+  R28: [10k, +3V3, CAN_CS]
+  R29: [10k, +3V3, CAN_STB]
+  R30: [10k, +3V3, CAN_INT1]
+  C36: [100n, +3V3, GND]
+  C37: [100n, +3V3, GND]
+  C38: [10u, +3V3, GND]
+  R31: ["0", CANH_X, CANH]
+  R32: ["0", CANL_X, CANL]
+  JP3: [TERM, CANH, TERM_H]
+  R33: ["60.4", TERM_H, TERM_MID]
+  R34: ["60.4", TERM_MID, TERM_L]
+  JP4: [TERM, TERM_L, CANL]
+  C39: [4.7n, TERM_MID, GND]
+  # USB and user interface
+  R35: [5.1k, USB_CC1, GND]
+  R36: [5.1k, USB_CC2, GND]
+  R37: ["22", USB_DP_C, USB_DP]
+  R38: ["22", USB_DN_C, USB_DN]
+  R39: [10k, +3V3, BOOT_BTN]
+  R40: [10k, +3V3, ARM_BTN]
+  C40: [100n, ARM_BTN, GND]
+  SW1: [TS-1187A-B-A-B, GND, BOOT_BTN]
+  SW2: [TS-1187A-B-A-B, GND, PG_3V3_N]
+  SW3: [TS-1187A-B-A-B, GND, ARM_BTN]
+  JP1: [UART_TX, UART_TX_R, UART_TX_A]
+  JP2: [FORCE_OFF, BUS_EN, GND]
+  R41: [1k, LED_STATUS, LED_STATUS_A]
+  R42: [1k, LED_LINK, LED_LINK_A]
+  R43: [1k, LED_ARMED, LED_ARMED_A]
+
+# Polarised two-pin parts: REF: [value, net of pin 1, net of pin 2]
+# Diodes and LEDs: pin 1 = cathode. Electrolytic: pin 1 = plus.
+polarised:
+  D2: [BZT52C12, VIN_MID, PGATE]
+  C3: [10u, VIN_P, GND]
+  D7: [GREEN, GND, LED_STATUS_A]
+  D8: [YELLOW, GND, LED_LINK_A]
+  D9: [RED, GND, LED_ARMED_A]
+
+# Pins that must stay open, with the reason.
+unconnected:
+  U1.15: IO3, strapping pin, no load (2.1)
+  U1.16: IO46, strapping pin, no load (2.1)
+  U1.26: IO45, strapping pin, no load (2.1)
+  U1.28: IO35, free
+  U1.29: IO36, free
+  U1.30: IO37, free
+  U1.31: IO38, free
+  U1.32: IO39, free
+  U1.33: IO40, free
+  U1.34: IO41, free
+  U1.35: IO42, free
+  U2.6: PGOOD not used
+  U4.8: ST not used
+  U5.1: NC in the datasheet
+  U8.1: NC in the datasheet
+  U9.3: CLKO not used
+  D4.6: NC in the datasheet
+  D4.7: NC in the datasheet
+  D4.9: NC in the datasheet
+  D4.10: NC in the datasheet
+  D5.6: NC in the datasheet
+  D5.7: NC in the datasheet
+  D5.9: NC in the datasheet
+  D5.10: NC in the datasheet
+  J2.1: STDC14 pin 1, not connected (2.2)
+  J2.2: STDC14 pin 2, not connected (2.2)
+  J2.9: JTAG not used (2.2)
+  J2.10: JTAG not used (2.2)
+  J4.A8: SBU1 not used
+  J4.B8: SBU2 not used
+
+# Parts that exist on the board without pins, and parts that are not fitted.
+no_pins: [H1, H2, H3, H4]
+not_fitted: [L3]
+
+# Exact manufacturer part numbers of the parts that matter for safety or function.
+mpn:
+  U1: ESP32-S3-WROOM-1U-N16R2
+  U2: LM5164DDAR
+  U3: AP63203WU-7
+  U4: TPS2116DRLR
+  U5: SN74CBTLV3245APWR
+  U6: TPS3808G30DBVR
+  U7: TLV803EA29DBZR
+  U8: SN74LVC1G07DCKR
+  U9: MCP2518FDT-E/SL
+  U10: TCAN3413DR
+  Q1: IRFR5410TRPBF
+  Q2: IRFR5410TRPBF
+  F1: 045201.5MRL
+  D1: SMCJ60CA
+  J1: 43045-1600

@@ -1,0 +1,95 @@
+# Pin tables typed from the datasheets, for parts with three or more pins.
+# checks/check_pins.py compares them with the symbols and the footprint pads.
+# "page" = page of the PDF. An entry "name | symbol name" is used where the KiCad
+# symbol prints another name for the same pin.
+U1:
+  source: Espressif ESP32-S3-WROOM-1/1U datasheet, table 3-1
+  page: 11-12
+  pins: {1: GND, 2: 3V3, 3: EN, 4: IO4, 5: IO5, 6: IO6, 7: IO7, 8: IO15, 9: IO16, 10: IO17, 11: IO18, 12: IO8,
+         13: IO19 | USB_D-, 14: IO20 | USB_D+, 15: IO3, 16: IO46, 17: IO9, 18: IO10, 19: IO11, 20: IO12, 21: IO13,
+         22: IO14, 23: IO21, 24: IO47, 25: IO48, 26: IO45, 27: IO0, 28: IO35, 29: IO36, 30: IO37, 31: IO38, 32: IO39,
+         33: IO40, 34: IO41, 35: IO42, 36: RXD0, 37: TXD0, 38: IO2, 39: IO1, 40: GND, 41: GND}
+U2:
+  source: TI LM5164
+  page: 3
+  pins: {1: GND, 2: VIN, 3: EN/UVLO, 4: RON, 5: FB, 6: PGOOD, 7: BST, 8: SW, 9: EP}
+U3:
+  source: Diodes AP63203
+  page: 2
+  pins: {1: FB, 2: EN, 3: VIN | IN, 4: GND, 5: SW, 6: BST}
+U4:
+  source: TI TPS2116
+  page: 3
+  pins: {1: GND, 2: VOUT, 3: VIN1, 4: PR1, 5: MODE, 6: VIN2, 7: VOUT, 8: ST}
+U5:
+  source: TI SN74CBTLV3245A
+  page: 4
+  pins: {1: NC, 2: A1, 3: A2, 4: A3, 5: A4, 6: A5, 7: A6, 8: A7, 9: A8, 10: GND, 11: B8, 12: B7, 13: B6, 14: B5,
+         15: B4, 16: B3, 17: B2, 18: B1, 19: OE, 20: VCC}
+U6:
+  source: TI TPS3808, DBV package
+  page: 4
+  pins: {1: RESET, 2: GND, 3: MR, 4: CT, 5: SENSE, 6: VDD}
+U7:
+  source: TI TLV803E, DBZ package with pin 1 = GND
+  page: 4
+  pins: {1: GND, 2: RESET, 3: VDD}
+U8:
+  source: TI SN74LVC1G07, DCK package
+  page: 3
+  pins: {1: NC, 2: A | -, 3: GND, 4: Y | -, 5: VCC}
+U9:
+  source: Microchip MCP2518FD, SOIC14
+  page: 4
+  pins: {1: TXCAN, 2: RXCAN, 3: CLKO/SOF, 4: INT, 5: OSC2, 6: OSC1, 7: VSS, 8: INT1/GPIO1, 9: INT0/GPIO0/XSTBY,
+         10: SCK, 11: SDI, 12: SDO, 13: nCS | CS, 14: VDD}
+U10:
+  source: TI TCAN3413, D package
+  page: 3
+  pins: {1: TXD, 2: GND, 3: VCC, 4: RXD, 5: VIO, 6: CANL, 7: CANH, 8: STB}
+Q1:
+  source: Infineon IRFR5410, D-Pak
+  page: 8
+  pins: {1: G, 2: D, 3: S}
+Q3:
+  source: R+O BSS138, SOT-23
+  page: 1
+  pins: {1: G, 2: S, 3: D}
+D3:
+  source: ST USBLC6-2SC6
+  page: 1
+  pins: {1: I/O1, 2: GND, 3: I/O2, 4: I/O2, 5: VBUS, 6: I/O1}
+D4:
+  source: TI TPD4E05U06, DQA package
+  page: 4
+  pins: {1: D1+, 2: D1-, 3: GND, 4: D2+, 5: D2-, 6: NC, 7: NC, 8: GND, 9: NC, 10: NC}
+D6:
+  source: TI ESD2CANFD24-Q1, DBZ package
+  page: 3
+  pins: {1: IO, 2: IO, 3: GND}
+Y1:
+  source: YXC YSX321SL
+  page: 1
+  pins: {1: crystal | 1, 2: GND | G, 3: crystal | 3, 4: GND | G}
+L3:
+  source: TDK ACT45B (windings 1-4 and 2-3)
+  page: 3
+  pins: {1: 1, 2: 2, 3: 3, 4: 4}
+J1:
+  source: Molex 43045-1600, drawing not obtained (CHƯA XÁC MINH)
+  page: "-"
+  pins: {1: VIN | P1_VIN, 2: GND | 3_GND, 3: CANH | 1_CANH, 4: GND | 6_GND, 5: UART in | 4_UART_in,
+         6: SWO | 11_SWO, 7: GND | 8_GND, 8: SWDIO | 7_SWDIO, 9: GND | P2_GND, 10: PLUG_DET | 14_PLUG_DET,
+         11: CANL | 2_CANL, 12: VTREF | 13_VTREF, 13: UART out | 5_UART_out, 14: NRST | 12_NRST,
+         15: GND | 10_GND, 16: SWCLK | 9_SWCLK}
+J2:
+  source: ST UM2408 STDC14 table and brief 2.2; Samtec FTSH land pattern not obtained (CHƯA XÁC MINH)
+  page: "-"
+  pins: {1: NC, 2: NC, 3: T_VCC | VCC, 4: T_JTMS/SWDIO | JTMS/SWDIO, 5: GND, 6: T_JCLK/SWCLK | JCLK/SWCLK, 7: GND,
+         8: T_JTDO/SWO | JTDO/SWO, 9: T_JRCLK | JRCLK/NC, 10: T_JTDI | JTDI/NC, 11: GNDDetect, 12: T_NRST | RST,
+         13: T_VCP_RX | VCP_RX, 14: T_VCP_TX | VCP_TX}
+J4:
+  source: HRO TYPE-C-31-M-12
+  page: 1
+  pins: {A1: GND, A4: VBUS, A5: CC1, A6: DP1 | D+, A7: DN1 | D-, A8: SBU1, A9: VBUS, A12: GND, B1: GND, B4: VBUS,
+         B5: CC2, B6: DP2 | D+, B7: DN2 | D-, B8: SBU2, B9: VBUS, B12: GND, SH: shell | SHIELD}
