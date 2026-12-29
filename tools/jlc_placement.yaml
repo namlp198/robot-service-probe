@@ -1,0 +1,27 @@
+# Difference between the KiCad footprint and the JLCPCB part library, per MPN.
+# turn: degrees counter-clockwise, added to the KiCad angle.
+# shift: origin of the JLCPCB part in the KiCad footprint at 0 degrees, mm, y up.
+# Parts that are not listed have the same angle and origin.
+#
+# Pad positions compared on 2026-12-29 with the JLCEDA/EasyEDA Official Library
+# (https://lceda.cn/, https://easyeda.com). Matched by pin function, not by number:
+# D8 and D9 number the anode as 1 there, Q1/Q2 call the tab pin 4.
+TPD4E05U06DQAR: {turn: 270}
+USBLC6-2SC6: {turn: 270}
+ESD2CANFD24DBZR: {turn: 270}
+BSS138: {turn: 180}
+IRFR5410TRPBF: {turn: 90, shift: [-1.51, 0]}
+LM5164DDAR: {turn: 270}
+AP63203WU-7: {turn: 270}
+TPS2116DRLR: {turn: 270}
+SN74CBTLV3245APWR: {turn: 270}
+TPS3808G30DBVR: {turn: 180}
+TLV803EA29DBZR: {turn: 180}
+SN74LVC1G07DCKR: {turn: 180}
+MCP2518FDT-E/SL: {turn: 270}
+TCAN3413DR: {turn: 270}
+ESP32-S3-WROOM-1U-N16R2: {shift: [0, -0.48]}
+43045-1600: {turn: 180, shift: [10.5, -1.5]}
+FTSH-107-01-L-DV-K: {turn: 270}
+PZ254V-11-02P: {turn: 270, shift: [0, -1.27]}
+TYPE-C-31-M-12: {shift: [0, 1.57]}
