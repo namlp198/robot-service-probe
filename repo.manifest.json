@@ -1,0 +1,6 @@
+{
+  "type": "firmware",
+  "languages": ["python", "javascript"],
+  "docs": {},
+  "lintExclude": []
+}

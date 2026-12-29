@@ -4,6 +4,7 @@ Usage: python checks/check_pins.py [--write]
 --write also updates docs/pin-crosscheck.md. Exit code 1 when anything differs.
 It checks pin numbers and names. Pad position and size are checked at the PCB stage.
 """
+import os
 import re
 import sys
 from pathlib import Path
@@ -12,7 +13,9 @@ import yaml
 
 from check_netlist import ROOT, export_netlist
 
-FOOTPRINTS = Path(r"C:\Program Files\KiCad\10.0\share\kicad\footprints")
+FOOTPRINTS = Path(os.environ.get("KICAD_FOOTPRINTS") or (
+    r"C:\Program Files\KiCad\10.0\share\kicad\footprints" if os.name == "nt"
+    else "/usr/share/kicad/footprints"))
 SAME_PART = {"Q2": "Q1", "D5": "D4"}
 
 

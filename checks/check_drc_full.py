@@ -12,9 +12,9 @@ import sys
 import tempfile
 from pathlib import Path
 
-from check_netlist import ROOT
+from check_netlist import ROOT, find_cli
 
-KICAD = r"C:\Program Files\KiCad\10.0\bin\kicad-cli.exe"
+KICAD = find_cli()
 OFF_BY_DEFAULT = ("missing_courtyard", "track_not_centered_on_via", "tuning_profile_track_geometries",
                   "footprint_filters_mismatch", "footprint_type_mismatch")
 # (check, reference): reason

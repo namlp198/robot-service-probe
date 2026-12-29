@@ -9,9 +9,9 @@ import tempfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from check_netlist import ROOT
+from check_netlist import ROOT, find_cli
 
-KICAD = r"C:\Program Files\KiCad\10.0\bin\kicad-cli.exe"
+KICAD = find_cli()
 with tempfile.TemporaryDirectory() as folder:
     out = Path(folder) / "n.xml"
     subprocess.run([KICAD, "sch", "export", "netlist", "--format", "kicadxml", "-o", str(out),

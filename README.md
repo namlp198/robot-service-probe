@@ -1,5 +1,7 @@
 # robot-service-probe
 
+## Purpose
+
 Board A: máy chẩn đoán Wi-Fi cầm tay cho robot (ESP32-S3, KiCad 10).
 
 Trạng thái: Cổng 4 đã duyệt, đã xuất file sản xuất rev 0.5 (lùi đồng lớp trong quanh lỗ vít, sửa BOM). Chưa đặt hàng, chưa thử trên phần cứng.
@@ -14,7 +16,9 @@ Trạng thái: Cổng 4 đã duyệt, đã xuất file sản xuất rev 0.5 (lù
 - [Tính toán](docs/calculations.md)
 - [Sơ đồ khối](docs/block-diagram.md)
 
-## Kiểm tra
+## Build and run
+
+Repo phần cứng, không có bước biên dịch: "build" là chạy lại các phép kiểm dưới đây. CI chạy chúng trên mỗi push và PR ([ci.yml](.github/workflows/ci.yml)).
 
 Cần Python 3 với PyYAML và KiCad 10.
 
