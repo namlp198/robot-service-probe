@@ -1,6 +1,6 @@
-# File sản xuất, board A rev 0.4
+# File sản xuất, board A rev 0.5
 
-Xuất lại ngày 2026-12-29. **Không dùng bộ rev 0.3**: đồng GND nằm dưới đầu vít ([review.md](review.md)). BOM và vị trí lắp giống rev 0.3. **Chưa đặt hàng, chưa gửi file cho ai.** Chưa phải bản "sẵn sàng sản xuất": xem mục 5.
+Xuất lại ngày 2026-12-29. **Không dùng bộ rev 0.4 trở về trước**: đồng quá sát lỗ vít ([review.md](review.md)). So với rev 0.4 chỉ đổi hai lớp trong quanh lỗ vít, số rev in ở mặt dưới, và chữ trong BOM; vị trí lắp và mã LCSC giữ nguyên. **Chưa đặt hàng, chưa gửi file cho ai.** Chưa phải bản "sẵn sàng sản xuất": xem mục 5.
 
 ## 1. File trong `outputs/fab/`
 
@@ -50,7 +50,7 @@ Vẫn phải nhìn hình xem trước của JLCPCB trước khi xác nhận, nh�
 
 - Chưa thử trên phần cứng. Nên làm ít board trước, theo [bringup.md](bringup.md).
 - Tồn kho và giá phải kiểm lại trên JLCPCB. L1 (SRN6045TA-330M) lần xem gần nhất còn 231 con.
-- `bom.csv` ghi sai hãng của D1, D3, U8; mã LCSC đúng ([parts.md](parts.md) mục 1.1).
+- D1, D3, U8 là hàng của hãng thay thế, cùng thứ tự chân ([parts.md](parts.md) mục 1.1).
 - Vít M2.5: đầu vít, vòng đệm và trụ đỡ không quá **6 mm** đường kính.
 - Các rủi ro thiết kế: [review.md](review.md), [layout.md](layout.md) mục 7, [calculations.md](calculations.md) mục 3 và 10.
 

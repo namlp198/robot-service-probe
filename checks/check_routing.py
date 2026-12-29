@@ -119,6 +119,16 @@ for ref in ("H1", "H2", "H3", "H4"):
             if item.IsOnLayer(layer):
                 touch += item.GetEffectiveShape(layer).Collide(pcbnew.VECTOR2I(c.x, c.y), int(SCREW * 1e6))
     report(area < 1e-6 and not touch, f"{ref}: {area:.2f} mm2 copper area and {touch} tracks, vias or pads within {SCREW} mm on the outer layers (limit 0)")
+# inner copper near the hole wall: the screw thread may cut into it
+INNER = 2.25
+for ref in ("H1", "H2", "H3", "H4"):
+    c = board.FindFootprintByReference(ref).GetPosition()
+    near = []
+    for layer in (pcbnew.In1_Cu, pcbnew.In2_Cu):
+        filled = [z.GetFilledPolysList(layer) for z in board.Zones() if z.IsOnLayer(layer) and not z.GetIsRuleArea()]
+        shapes = filled + [i.GetEffectiveShape(layer) for i in tracks + vias + [p for p in board.GetPads() if p.GetNumber()] if i.IsOnLayer(layer)]
+        near += [s for s in shapes if s.Collide(pcbnew.VECTOR2I(c.x, c.y), int(INNER * 1e6))]
+    report(not near, f"{ref}: {len(near)} copper items within {INNER} mm on the inner layers (limit 0)")
 print(f"       {len(vias)} vias, {sum(short(v.GetNetname()) == 'GND' for v in vias)} of them GND")
 
 # 6. power paths

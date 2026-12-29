@@ -147,7 +147,7 @@ Nguồn: TI TLV803E, DBZ package with pin 1 = GND, tr. 4. Footprint: `Package_TO
 
 ## U8: SN74LVC1G07DCKR
 
-Nguồn: TI SN74LVC1G07, DCK package, tr. 3. Footprint: `Package_TO_SOT_SMD:SOT-353_SC-70-5`
+Nguồn: TECH PUBLIC SN74LVC1G07, SOT353, tr. 1. Footprint: `Package_TO_SOT_SMD:SOT-353_SC-70-5`
 
 | Chân | Datasheet | Symbol | Pad | |
 |---|---|---|---|---|
@@ -215,7 +215,7 @@ Nguồn: R+O BSS138, SOT-23, tr. 1. Footprint: `Package_TO_SOT_SMD:SOT-23`
 
 ## D3: USBLC6-2SC6
 
-Nguồn: ST USBLC6-2SC6, tr. 1. Footprint: `Package_TO_SOT_SMD:SOT-23-6`
+Nguồn: UMW USBLC6-2SC6, tr. 1. Footprint: `Package_TO_SOT_SMD:SOT-23-6`
 
 | Chân | Datasheet | Symbol | Pad | |
 |---|---|---|---|---|

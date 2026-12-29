@@ -95,6 +95,7 @@ AVOID = {"nets": SWCLK + SWO + ("T_SWDIO", "SWDIO_A", "ESP_SWDIO"), "layer": 0, 
          "rects": [(48.2, 17.3, 56.8, 25.7), (51.2, 28.6, 61.5, 40.5)]}
 FORCE = {"+3V3": [("U3.1", "C22.1")]}     # sense line of the 3.3 V buck goes to its output capacitor
 HOLE_KEEPOUT = 3.2                        # radius without copper around the M2.5 holes, F.Cu and B.Cu: screw head and washer
+HOLE_INNER = 2.35                         # the same on In1 and In2, 1 mm from the hole wall: the screw thread may cut into it
 SOLID = ("U2", "C3", "C4", "C5", "C6", "C7", "C8", "C12", "C13", "C19", "C20", "C22", "C23", "U3", "D1", "D3", "D6", "C41", "C35")
 
 
@@ -200,14 +201,14 @@ def no_pour(board, layer, x, y, half_x, half_y):
     board.Add(zone)
 
 
-def mounting_hole(board, x, y):
-    """No copper, track or via under the screw head and washer: the chassis must not touch GND."""
+def mounting_hole(board, x, y, on, radius, name):
+    """No copper, track or via near a screw: the chassis must not touch GND or +3V3."""
     zone = pcbnew.ZONE(board)
     layers = pcbnew.LSET()
-    layers.AddLayer(F)
-    layers.AddLayer(B)
+    for layer in on:
+        layers.AddLayer(layer)
     zone.SetLayerSet(layers)
-    zone.SetZoneName("M2.5 screw head")
+    zone.SetZoneName(name)
     zone.SetIsRuleArea(True)
     zone.SetDoNotAllowZoneFills(True)
     zone.SetDoNotAllowTracks(True)
@@ -217,7 +218,7 @@ def mounting_hole(board, x, y):
     chain = pcbnew.SHAPE_LINE_CHAIN()
     for k in range(48):
         angle = math.tau * k / 48
-        chain.Append(at(x + HOLE_KEEPOUT * math.cos(angle), y + HOLE_KEEPOUT * math.sin(angle)))
+        chain.Append(at(x + radius * math.cos(angle), y + radius * math.sin(angle)))
     chain.SetClosed(True)
     zone.Outline().AddOutline(chain)
     board.Add(zone)
@@ -294,7 +295,8 @@ def main():
         add_zone(board, nets["GND"], layer, box(0.3, 0.3, W - 0.3, H - 0.3), 0, name)
     for ref, (x, y, *_) in PLACE.items():
         if ref.startswith("H"):
-            mounting_hole(board, x, y)
+            mounting_hole(board, x, y, (F, B), HOLE_KEEPOUT, "M2.5 screw head")
+            mounting_hole(board, x, y, (IN1, IN2), HOLE_INNER, "M2.5 screw thread")
     for ref in SOLID:
         for pad in board.FindFootprintByReference(ref).Pads():
             pad.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)

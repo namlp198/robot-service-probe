@@ -7,7 +7,7 @@
 	(title_block
 		(title "Robot service probe - CAN")
 		(date "2026-12-29")
-		(rev "0.4")
+		(rev "0.5")
 		(comment 1 "Board A. USE J1 OR J2, NOT BOTH. 3.3 V targets only.")
 	)
 	(lib_symbols
@@ -3442,7 +3442,7 @@
 				)
 			)
 		)
-		(property "Rating" "25 V"
+		(property "Rating" "50 V"
 			(at 104.775 61.849 0)
 			(effects
 				(font
@@ -3987,7 +3987,7 @@
 				)
 			)
 		)
-		(property "Rating" "C0G"
+		(property "Rating" "50 V"
 			(at 36.195 122.809 0)
 			(effects
 				(font
@@ -4166,7 +4166,7 @@
 				)
 			)
 		)
-		(property "Rating" "C0G"
+		(property "Rating" "50 V"
 			(at 59.055 122.809 0)
 			(effects
 				(font

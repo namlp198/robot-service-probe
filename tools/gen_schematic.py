@@ -14,7 +14,7 @@ from ksch import Library, Sheet, Str, dump, num, uid, G
 
 ROOT = Path(__file__).resolve().parent.parent
 PROJECT = "robot-service-probe"
-REV, DATE = "0.4", "2026-12-29"
+REV, DATE = "0.5", "2026-12-29"
 LIB = "service_probe"
 
 # value -> (footprint, manufacturer, MPN, LCSC, rating shown on the sheet)
@@ -107,8 +107,8 @@ def power_sheet(s):
     s.label("VIN_F", (17.3, y))
     s.wire((21, y), (21, 26))
     s.part("Device:D_TVS", "D1", "SMCJ60CA", 21, 27.5, 90, fp="Diode_SMD:D_SMC",
-           fields=mpn("Bourns", "SMCJ60CA", "C511910",
-                      "https://www.bourns.com/docs/Product-Datasheets/SMCJ.pdf"),
+           fields=mpn("BORN", "SMCJ60CA", "C511910",
+                      "https://datasheet.lcsc.com/datasheet/pdf/2fbf12c65b5205f8a570dec2e320393c.pdf?productCode=C511910"),
            rating="VRWM 60 V", texts={"Reference": (-1.0, -0.8, "right"), "Value": (-1.0, 0, "right"),
                                       "Rating": (-1.0, 0.8, "right")})
     s.gnd((21, 29))
@@ -211,7 +211,7 @@ def power_sheet(s):
     y = 52
     s.wire((10, y), (36, y))
     s.label("5V_BUCK", (10, y))
-    s.cap_to_gnd("C14", "1u", 16, y, fp=C0603, rating="25 V")
+    s.cap_to_gnd("C14", "1u", 16, y, fp=C0603, rating="50 V")
     s.wire((22, y), (22, 54))
     s.r("R8", "330k", 22, 55.5)
     s.wire((22, 57), (22, 60))
@@ -302,7 +302,7 @@ def esp32_sheet(s):
     s.wire((33, 23), (33, 24))
     s.r("R11", "10k", 33, 25.5)
     s.wire((33, 27), (33, 29))
-    s.cap_to_gnd("C26", "1u", 37, 29, fp=C0603, rating="25 V")
+    s.cap_to_gnd("C26", "1u", 37, 29, fp=C0603, rating="50 V")
     s.text("3V3 below 2.93 V or SW2 pressed:\nEN goes low and the bus switch opens.\nEN rises 200 ms after 3V3 is good.",
            (6.5, 38.5))
 
@@ -430,8 +430,8 @@ def target_sheet(s):
     s.r("R20", "10k", 111, 17.5)
     s.wire((111, 19), (111, 20))
     s.part("74xGxx:74LVC1G07", "U8", "SN74LVC1G07DCKR", 124, 20, fp="Package_TO_SOT_SMD:SOT-353_SC-70-5",
-           fields=mpn("Texas Instruments", "SN74LVC1G07DCKR", "C19829628",
-                      "https://www.ti.com/lit/ds/symlink/sn74lvc1g07.pdf"),
+           fields=mpn("TECH PUBLIC", "SN74LVC1G07DCKR", "C19829628",
+                      "https://datasheet.lcsc.com/datasheet/pdf/6c39ccd5d46e4d1652f05f4c084d954e.pdf?productCode=C19829628"),
            texts={"Reference": (0.8, -2.8, "left"), "Value": (0.8, -2.0, "left")})
     s.wire((122, 16), (122, 12), (134, 12))
     s.power("+3V3", (122, 12))
@@ -598,7 +598,7 @@ def can_sheet(s):
     s.wire((30, 29), (30, 20), (40, 20))
     s.power("+3V3", (30, 20))
     s.cap_to_gnd("C32", "100n", 35, 20)
-    s.cap_to_gnd("C33", "1u", 40, 20, fp=C0603, rating="25 V")
+    s.cap_to_gnd("C33", "1u", 40, 20, fp=C0603, rating="50 V")
     s.gnd((30, 39))
     s.wire((24, 36), (13, 36), (13, 37))
     s.label("OSC2", (14, 36))
@@ -614,7 +614,7 @@ def can_sheet(s):
            texts={"Reference": (0, -2.9, None), "Value": (0, -2.1, None)})
     s.gnd((17.5, 47))
     for ref, x in (("C35", 13), ("C34", 22)):
-        s.c(ref, "15p", x, 47.5, rating="C0G")
+        s.c(ref, "15p", x, 47.5, rating="50 V")
         s.gnd((x, 49))
     s.nc((36, 33))
     s.wire((36, 31), (54, 31))
@@ -718,7 +718,8 @@ def usb_sheet(s):
     s.wire((23, 27), (24, 27), (24, 26))
     s.label("USB_DP_C", (26, 26))
     s.part("Power_Protection:USBLC6-2SC6", "D3", "USBLC6-2SC6", 44, 25, fp="Package_TO_SOT_SMD:SOT-23-6",
-           fields=mpn("STMicroelectronics", "USBLC6-2SC6", "C2687116"),
+           fields=mpn("UMW", "USBLC6-2SC6", "C2687116",
+                      "https://datasheet.lcsc.com/datasheet/pdf/cb339b3dae40ca0f3986b4e9f6690755.pdf?productCode=C2687116"),
            texts={"Reference": (1.0, -2.8, "left"), "Value": (1.0, -2.0, "left")})
     s.wire((44, 23), (44, 21))
     s.power("VBUS", (44, 21))

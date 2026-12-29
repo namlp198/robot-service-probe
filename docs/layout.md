@@ -70,7 +70,7 @@ Nguồn: [trang trở kháng của JLCPCB](https://jlcpcb.com/impedance), mở n
 | CANH/CANL | 0.25 mm, khe 1.65 mm: tính ra 114 Ω (đích 120 Ω ±15 %); đoạn J1 tới choke dài 10–13 mm |
 | Bề rộng nguồn theo dòng | Điện trở từng đường tính từ đồng thật, bảng dưới |
 | Via tản nhiệt | U2: 6 via, U1: 12 via |
-| Lỗ bắt vít M2.5 không chạm GND | Hai lớp ngoài không có đồng trong bán kính 3.19 mm; vòng đệm M2.5 bán kính 3.0 mm |
+| Lỗ bắt vít M2.5 không chạm GND | Hai lớp ngoài không có đồng trong bán kính 3.19 mm; vòng đệm M2.5 bán kính 3.0 mm. Hai lớp trong: 2.34 mm, cách thành lỗ 1 mm |
 
 | Đường | Điện trở | Sụt áp |
 |---|---|---|

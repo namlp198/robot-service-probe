@@ -7,7 +7,7 @@
 	(title_block
 		(title "Robot service probe - Target interface")
 		(date "2026-12-29")
-		(rev "0.4")
+		(rev "0.5")
 		(comment 1 "Board A. USE J1 OR J2, NOT BOTH. 3.3 V targets only.")
 	)
 	(lib_symbols
@@ -7507,7 +7507,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc1g07.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/6c39ccd5d46e4d1652f05f4c084d954e.pdf?productCode=C19829628"
 			(at 314.96 50.8 0)
 			(hide yes)
 			(effects
@@ -7525,7 +7525,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Texas Instruments"
+		(property "Manufacturer" "TECH PUBLIC"
 			(at 314.96 50.8 0)
 			(hide yes)
 			(effects

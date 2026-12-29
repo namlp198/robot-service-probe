@@ -95,7 +95,7 @@ TOP_TEXT = [
     ("SHELL", 8.4, 39.45, 0.8, 0), ("J1", 5.4, 38.1, 1.0, 0), ("USB", 46.2, 10.4, 0.8, 0), ("J2", 10.6, 1.6, 1.0, 0),
 ]
 BOTTOM_TEXT = [
-    ("ROBOT SERVICE PROBE  REV 0.4", 41, 14, 1.0, 0),
+    ("ROBOT SERVICE PROBE  REV 0.5", 41, 14, 1.0, 0),
     ("DISABLE MOTOR POWER\nBEFORE DEBUG", 41, 19.5, 1.5, 0),
     ("USE J1 OR J2, NOT BOTH\n3.3 V TARGET ONLY", 41, 25, 1.2, 0),
     ("NOT A SAFETY DEVICE", 41, 29, 1.0, 0),
@@ -311,7 +311,7 @@ def main():
     board.GetDesignSettings().SetBoardThickness(mm(1.6))
     title = board.GetTitleBlock()
     title.SetTitle("Robot service probe - board A")
-    title.SetRevision("0.4")
+    title.SetRevision("0.5")
     title.SetDate("2026-12-29")
     place(board, netlist())
     outline(board)

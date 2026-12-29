@@ -34,14 +34,16 @@ Ngày 2026-12-29, commit `6735f7e`, một subagent mới, cùng loại tài li�
 | 3 | Nhỏ | ESP32 treo khi IO38 thấp thì U10 không về standby | **Đã biết.** Cần watchdog trong firmware, xem dưới |
 | 4 | Nhỏ | `VBUS` ở U4.6: tụ gần nhất C15 100 nF cách 5.5 mm, có đoạn B.Cu 0.2 mm | **Đúng, chấp nhận.** Đo lại: C15 cách 5.48 mm, 3.2 mm dây 0.2 mm trên B.Cu. Đo gợn khi chuyển sang USB lúc bring-up; đi lại dây nếu có bản mới |
 | 5 | Nhỏ | Dây B.Cu qua ranh giới vùng nguồn trên In2 | **Đã chấp nhận** ở lần đầu, #4 |
-| 6 | Nhỏ | Cột Rating trong BOM: C14, C26, C33 ghi 25 V (thật là 50 V); C34, C35 ghi "C0G" thay vì điện áp | **Đúng, chưa sửa.** Không đổi hàng được mua |
+| 6 | Nhỏ | Cột Rating trong BOM: C14, C26, C33 ghi 25 V (thật là 50 V); C34, C35 ghi "C0G" thay vì điện áp | **Đã sửa ở rev 0.5.** Đã so mọi Rating của tụ với LCSC. Không đổi hàng được mua |
 
 Tìm thêm khi kiểm chứng, reviewer không nêu:
 
 | # | Mức | Phát hiện | Kết luận |
 |---|---|---|---|
-| 7 | Nhỏ | D1, D3, U8 trong BOM ghi sai hãng so với mã LCSC | **Đúng, chưa sửa.** Đã đọc datasheet của hãng thật, mạch vẫn đúng ([parts.md](parts.md) mục 1.1) |
-| 8 | Nhỏ | Đồng In1, In2 cách thành lỗ vít 0.2 mm. Ở H3, lớp In2 là `+3V3`. Ren vít cào vào thành lỗ có thể nối GND hoặc `+3V3` với vỏ máy | **Đúng, chưa sửa.** Cần sửa board và xuất lại file. Nếu dùng bản này: vít không chạm thành lỗ |
+| 7 | Nhỏ | D1, D3, U8 trong BOM ghi sai hãng so với mã LCSC | **Đã sửa ở rev 0.5.** Đã đọc datasheet của hãng thật, mạch vẫn đúng ([parts.md](parts.md) mục 1.1) |
+| 8 | Nhỏ | Đồng In1, In2 cách thành lỗ vít 0.2 mm. Ở H3, lớp In2 là `+3V3`. Ren vít cào vào thành lỗ có thể nối GND hoặc `+3V3` với vỏ máy | **Đã sửa ở rev 0.5.** Đồng lớp trong cách thành lỗ 1 mm; `check_routing.py` đo lại, phép đo này báo FAIL trên rev 0.4 |
+
+Rev 0.5 chỉ đổi những điểm trên: 1565 dây và via, mọi pad và vị trí linh kiện giống rev 0.4; Gerber của hai lớp đồng ngoài, mask, paste và file khoan không đổi. Bản này đã chạy lại mọi kiểm tra, chưa review độc lập lần ba.
 
 ## Phần firmware phải làm cho lỗi 1
 

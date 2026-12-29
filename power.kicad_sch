@@ -7,7 +7,7 @@
 	(title_block
 		(title "Robot service probe - Power")
 		(date "2026-12-29")
-		(rev "0.4")
+		(rev "0.5")
 		(comment 1 "Board A. USE J1 OR J2, NOT BOTH. 3.3 V targets only.")
 	)
 	(lib_symbols
@@ -4515,7 +4515,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/SMCJ.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/2fbf12c65b5205f8a570dec2e320393c.pdf?productCode=C511910"
 			(at 53.34 69.85 90)
 			(hide yes)
 			(effects
@@ -4533,7 +4533,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Bourns"
+		(property "Manufacturer" "BORN"
 			(at 53.34 69.85 90)
 			(hide yes)
 			(effects
@@ -8538,7 +8538,7 @@
 				)
 			)
 		)
-		(property "Rating" "25 V"
+		(property "Rating" "50 V"
 			(at 43.815 143.129 0)
 			(effects
 				(font
