@@ -42,6 +42,7 @@ Vẫn phải nhìn hình xem trước của JLCPCB trước khi xác nhận, nh�
 - L3 không lắp; R31 và R32 thay cho nó. Pad của L3 vẫn có lỗ quét kem hàn.
 - Anten Wi-Fi 2.4 GHz có đầu cắm cho U1: chưa chọn mã.
 - Hai nắp jumper 2.54 mm cho JP1 (TX) và JP2 (OFF), bình thường để hở.
+- Cáp STDC14 → MIPI10 để thử với Nucleo: lấy từ bộ STLINK-V3SET, xem [bringup.md](bringup.md) mục 5.
 - Dây J1 và đầu PT06E-14-19P(SR): [j1-harness.md](j1-harness.md).
 - J1, J3, JP1, JP2 là linh kiện xuyên lỗ. Có trong BOM; xưởng hàn hoặc tự hàn thì chọn khi đặt.
 

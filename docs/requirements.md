@@ -78,7 +78,8 @@ JP1 giữ ST-LINK ở reset, GPIO của nó ở trở kháng cao (UM2408 tr. 17)
 | PB12 và PB6 là FDCAN2 (AF9) | Đúng | Datasheet STM32H755 bảng AF port B |
 | ROM bootloader chỉ dùng FDCAN1 ở PH13/PH14 | Đúng | AN2606 Rev 71, bảng 145, tr. 346 |
 | LQFP144 không có PH13/PH14 | Đúng, chỉ có PH0 và PH1 | Datasheet hình 6, tr. 54 |
-| CN5: 12 = NRST, 13 = VCP_RX vào target, 14 = VCP_TX ra | Đúng | UM2408 bảng 4; MB1363 trang 9 |
+| CN5: 12 = NRST, 13 = VCP_RX vào target, 14 = VCP_TX ra | Đúng theo số chân STDC14 | UM2408 bảng 4; MB1363 trang 9 |
+| CN5 nhận cáp STDC14 14 chân | **Sai.** CN5 là MIPI10, 10 chân: cần cáp STDC14 → MIPI10, và UART 13, 14 không qua được | UM2408 bảng 4; UM2448 mục 9; MB1363 trang 9 |
 | Chân 13/14 nối PD9/PD8 | Đúng, qua SB17/SB16 | MB1363 D-01 trang 3 |
 | CN5 chân 11 | Phía Nucleo đã nối GND qua 100 Ω | MB1363 trang 9 |
 | SB cho PB6 | Mặc định SB12, SB64 đã hở; chỉ cần gỡ **SB11**. SB96 thuộc PB7, không bắt buộc | MB1363 D-01 trang 3 |

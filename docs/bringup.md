@@ -2,7 +2,7 @@
 
 Làm đúng thứ tự. Bước nào không đạt thì dừng, không sang bước sau. Ghi số đo vào bảng ở cuối. **Chưa bước nào được thử trên phần cứng.**
 
-Cần: nguồn phòng lab 0–48 V có giới hạn dòng, đồng hồ, máy hiện sóng, cáp STDC14, NUCLEO-H755ZI-Q, một nút CAN FD thứ hai (bộ chuyển USB–CAN FD hoặc board A thứ hai), tải điện tử hoặc điện trở công suất.
+Cần: nguồn phòng lab 0–48 V có giới hạn dòng, đồng hồ, máy hiện sóng, **cáp STDC14 → MIPI10** (mục 5), một đoạn dây nối J1 chân 5 với chân 13, NUCLEO-H755ZI-Q, một nút CAN FD thứ hai (bộ chuyển USB–CAN FD hoặc board A thứ hai), tải điện tử hoặc điện trở công suất.
 
 GND đo ở TP5 hoặc TP17. Test point ở mặt dưới, có in tên.
 
@@ -73,17 +73,34 @@ Giữ `RESET` rồi thả: `NRST` ở phía target không được có xung th�
 
 ## 5. SWD với Nucleo, qua J2
 
-Dùng J2, **không** cắm J1. Board A lấy nguồn từ USB-C.
+Dùng J2, **không** cắm J1 vào robot hay nguồn nào. Board A lấy nguồn từ USB-C.
+
+**Cáp:** J2 của board A là STDC14, 14 chân. CN5 của Nucleo là MIPI10, 10 chân (UM2408 bảng 4), nên phải dùng cáp chuyển STDC14 → MIPI10. Cáp này có trong bộ STLINK-V3SET, mã Samtec ASP-203799-02 ([UM2448 Rev 9](https://www.st.com/resource/en/user_manual/um2448-stlinkv3set-debuggerprogrammer-for-stm8-and-stm32-stmicroelectronics.pdf) mục 9). UM2448 ghi cùng mã này cho cả cáp 20 chân, nên **không đặt mua chỉ theo mã**: lấy cáp trong bộ STLINK-V3SET. Không dùng cáp STDC14 → STDC14.
+
+Đo thông mạch cáp trước khi cắm:
+
+| Tín hiệu | J2, đầu STDC14 | CN5, đầu MIPI10 |
+|---|---|---|
+| VTREF | 3 | 1 |
+| SWDIO | 4 | 2 |
+| GND | 5 | 3 |
+| SWCLK | 6 | 4 |
+| GND | 7 | 5 |
+| SWO | 8 | 6 |
+| GNDDetect | 11 | 9 |
+| NRST | 12 | 10 |
+
+J2 chân 13 và 14 (UART) không có đường qua cáp này.
 
 1. **Đổi HSE sang X2 trước**, khi ST-LINK còn hoạt động: hàn thạch anh 25 MHz và hai tụ, đổi cầu hàn theo [requirements.md](requirements.md) mục 1.3. Nạp firmware dùng HSE và xác nhận target chạy bằng HSE.
 2. Tắt nguồn. Gắn **JP1 của Nucleo** để ST-LINK vào reset. Đừng nhầm với JP1 trên board A.
 3. Cấp nguồn Nucleo bằng VIN hoặc 5V_EXT, đặt JP2 của Nucleo tương ứng (UM2408). Đo 3V3 trên Nucleo: **phải còn khi JP1 đang gắn**. Nguồn USB của ST-LINK được dự đoán là mất.
-4. Cắm cáp STDC14 vào CN5. `VTREF` 3.3 V, `BUS_EN` lên cao, Nucleo không bị reset.
+4. Cắm đầu 14 chân vào J2, đầu 10 chân vào CN5, chân 1 đúng dấu trên hai board. `VTREF` 3.3 V, `BUS_EN` lên cao, Nucleo không bị reset.
 5. Kết nối ở **1 MHz**. Đọc IDCODE, dừng và chạy **CM7**, đọc RAM. Sau đó làm lại với **CM4**.
 6. Tăng dần tần số. Ghi mức cao nhất chạy ổn định rồi dùng thấp hơn một bậc.
 7. **SWO:** in chuỗi đã biết trong 5 phút, không mất ký tự.
 8. **Nạp lặp 50 lần**, mỗi lần nạp, đọc lại so sánh, reset và kiểm target có chạy. Yêu cầu 50/50.
-9. **UART:** chỉ gắn JP1 (`TX`) của board A khi chắc rằng target không có nguồn khác lái cùng chân. Gửi và nhận 115200 baud. Xong thì tháo JP1.
+9. **UART:** CN5 không có UART, nên thử vòng ngay trên board A. Giữ cáp SWD để có `VTREF`, nối J1 chân 5 với chân 13, gắn JP1 (`TX`) của board A. Gửi ở 115200 baud và nhận lại đúng chuỗi. Xong thì **tháo dây nối và JP1**.
 
 Nếu target bị giữ ở reset, kiểm firmware Farpatch đã định nghĩa `CONFIG_RESET_PUSHPULL` chưa: `requirements.md` mục 1.5.
 
