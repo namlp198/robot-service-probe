@@ -4,33 +4,56 @@ Nguồn: đề bài `esp32-swd-probe-kicad-prompt.md`. File này không chép l�
 
 ## 1. Mâu thuẫn, cần quyết định
 
-### 1.1 PD14 và PD15 đã được robot dùng (nghiêm trọng)
+### 1.1 PD14 và PD15 đã được robot SFF và ATT dùng (nghiêm trọng)
 
-`.ioc` và code hiện tại của `robot_s_rtos` (4df0095) và `robot_att` (8e517ef) dùng PD14 làm `OUTPUT_LIGHT`, PD15 làm `OUTPUT_SIREN`, cả hai là ngõ ra push-pull (`CM7/App/Bsp/bsp_board.c`).
+| Robot | Nguồn đã đọc | PD14 / PD15 |
+|---|---|---|
+| SFF-01, SFF-02 | `robot_s_rtos` (4df0095): `.ioc`, `bsp_board.c`, `bsp_eth.c`, `build_profile.h` | Đèn / còi, ngõ ra push-pull |
+| ATT | `robot_att` (8e517ef) | Đèn / còi, ngõ ra push-pull |
+| MFF | `robot_stm_base`, `develop_mff` (79bed3c), legacy, sẽ chuyển sang FreeRTOS | Trống |
 
-Nếu giữ bảng chân trong đề bài: PLUG_DET nối PD15 xuống GND khi cắm máy, nên bật còi sẽ ngắn mạch ngõ ra STM32. CAN_STB sẽ đổi mức theo đèn.
+PLUG_DET nối PD15 xuống GND khi cắm máy, nên trên SFF và ATT, bật còi sẽ ngắn mạch ngõ ra STM32. CAN_STB sẽ đổi mức theo đèn. Bảng chân trong đề bài chỉ đúng cho MFF.
 
-Đề xuất chân thay thế, không xuất hiện trong `.ioc` và code của cả hai robot:
+Board B dùng chung cho mọi robot, nên đề xuất một bộ chân chung:
 
 | Tín hiệu | Đề bài | Đề xuất | Trên Nucleo |
 |---|---|---|---|
 | FDCAN2_RX | PB12 | PB12 (giữ) | CN7-7 hoặc CN12-16 |
-| FDCAN2_TX | PB6 | PB6 (giữ) | CN12-17 |
-| CAN_STB | PD14 | **PC6** | CN7-1 |
+| FDCAN2_TX | PB6 | PB6 (giữ), sau khi MFF dời I2C1 | CN12-17 |
+| CAN_STB | PD14 | **PC7** | CN7-11 |
 | PLUG_DET | PD15 | **PB15** | CN7-3 |
 
-CN7-1, 3, 7 nằm cùng một hàng, GND ở CN7-8. Đội robot cần xác nhận PC6 và PB15 không được nối dây ngoài mà firmware chưa khai báo.
+PB12, PB15 và PC7 không xuất hiện trong `.ioc` của cả ba repo, kể cả mọi nhánh của `robot_stm_base`, cũng không nối vào mạch nào trên Nucleo ngoài header. Không chọn PC6: nhánh cũ (`main`, `release_mff`, 0fedac9) dùng nó làm `TIM8_EMERGENCY`, robot thật có thể còn dây.
 
-### 1.2 Bảng "chân phải dời" đã lỗi thời
+Bốn chân này giống nhau ở mọi profile, nên cấu hình trong phần `.ioc` chung, không đặt trong `#if ROBOT_MODEL`.
 
-| Mục trong đề bài | Hiện trạng | Kết luận |
+### 1.2 Bảng "chân phải dời" chỉ áp dụng cho MFF
+
+Đối chiếu với `develop_mff`:
+
+| Tín hiệu MFF | Cũ | Mới | Kết quả kiểm |
+|---|---|---|---|
+| I2C1 SCL / SDA | PB6 / PB7 | I2C4: PF14 (CN9-19) / PF15 (CN9-21), AF4 | Đúng. Đang nối RTC DS3231 (`log_sd.c`), phải dời cả dây |
+| USART2 TX / RX | PA2 / PA3 | PD5 (CN9-6) / PD6 (CN9-4), AF7 | Đúng. Chỉ PA2 đụng RMII, dời PA3 để hai dây đi cùng nhau |
+| OUT_VALVE_MONITOR2 | PG11 | PE10 (CN10-24) | Đúng |
+
+- Các chân đích đều trống trên `develop_mff` và `develop_mff_fan_feature` (nhánh quạt dùng thêm PE2, PE3, PE5).
+- Trong 9 chân RMII, MFF chỉ đụng PA2 và PG11. Sau khi dời, không còn xung đột.
+- Giữ nguyên: I2C2 IMU (PB10/PB11), FDCAN1 (PB8/PB9), UART4 (PD0/PD1), USART3 LoRa (PD8/PD9).
+- Khi chuyển MFF: `MX_FDCAN1_Init` đặt bộ lọc extended nhưng `ExtFiltersNbr = 0`, nên bộ lọc ghi đè lên vùng Rx FIFO0. Nên sửa trước khi thêm FDCAN2 vào cùng Message RAM.
+- SFF không phải dời chân nào: USART2_TX đã ở PD5, RX vẫn ở PA3.
+
+**Chân khác nhau theo profile.** `.ioc` của SFF chỉ chứa phần chung; chân riêng của SFF-01 nằm trong `bsp_board.c`, chân RMII nằm trong `bsp_eth.c`. Không được chỉ nhìn `.ioc` để kết luận một chân còn trống. Nếu MFF sau này dùng chung repo theo profile, các chân sau có chức năng khác nhau và phải đặt theo profile:
+
+| Chân | SFF-01 | MFF |
 |---|---|---|
-| I2C1 PB6/PB7 sang I2C4 PF14/PF15 | Không còn I2C nào trong `.ioc` và code. PF15 đang là chân hướng của trục "col" trên SFF01 | Không dời. Không dùng PF15 |
-| USART2 sang PD5/PD6 | TX đã ở PD5. RX vẫn ở PA3, không đụng RMII | Không cần dời |
-| OUT_VALVE_MONITOR2 PG11 sang PE10 | Không còn tín hiệu này. PG11 đã là RMII_TX_EN | Không cần dời |
-| I2C2 PB10/PB11 giữ nguyên | Không còn dùng | Bỏ khỏi bảng |
+| PF15 | Hướng trục "col" | I2C4_SDA (sau khi dời) |
+| PE0 | Hướng trục lên/xuống | UART8_RX |
+| PG10 | Công tắc hành trình phải (vào) | OUT_VALVE_MONITOR1 (ra) |
+| PC0 | ADC propane | SPI3 chip select |
+| PC10 | Tắt driver motor | SPI3_SCK |
 
-Lưu ý: chân RMII được cấu hình trong `bsp_eth.c`, không có trong `.ioc`. Chỉ nhìn `.ioc` sẽ tưởng các chân này trống.
+PC10 đáng chú ý nhất: nạp nhầm firmware MFF vào SFF sẽ đưa xung SPI vào chân cho phép driver motor. Bootloader phải kiểm mã phần cứng trước khi chạy ứng dụng.
 
 ### 1.3 Thạch anh X2 không có sẵn trên Nucleo
 
@@ -59,10 +82,10 @@ JP1 giữ ST-LINK ở reset, GPIO của nó ở trở kháng cao (UM2408 tr. 17)
 | Chân 13/14 nối PD9/PD8 | Đúng, qua SB17/SB16 | MB1363 D-01 trang 3 |
 | CN5 chân 11 | Phía Nucleo đã nối GND qua 100 Ω | MB1363 trang 9 |
 | SB cho PB6 | Mặc định SB12, SB64 đã hở; chỉ cần gỡ **SB11**. SB96 thuộc PB7, không bắt buộc | MB1363 D-01 trang 3 |
-| FDCAN clock 50 MHz, motor 1 Mbit/s classic | Đúng, nguồn là HSI | `robot_s_rtos_H7.ioc`, `main.c` |
+| FDCAN clock 50 MHz, bus motor chạy classic | Đúng trên cả SFF và MFF, nguồn là HSI. SFF-01 1 Mbit/s; SFF-02 và MFF 250 kbit/s | `.ioc`, `main.c`, `bsp_board_can_configure()` |
 | Bit timing 500 kbit/s và 2 Mbit/s, mẫu 80 % | Đúng | `calculations.md` mục 6 |
 | HSI không đủ chính xác cho CAN FD | Đúng: ±1.47 % so với giới hạn ±0.78 % | `calculations.md` mục 6 |
-| FDCAN1 và FDCAN2 chung Message RAM 2560 word | Đúng. FDCAN1 đang dùng 37 word | RM0399 mục 59.4.3, tr. 2626 |
+| FDCAN1 và FDCAN2 chung Message RAM 2560 word | Đúng. FDCAN1 đang dùng 37 word trên SFF, 9 word trên MFF | RM0399 mục 59.4.3, tr. 2626 |
 | GPIO11/12/9/13/10/14 cho wireless-esp8266-dap | Đúng | `DAP_config.h`, nhánh ESP32-S3 |
 | N16R2 chịu 85 °C, bản R8 chỉ 65 °C | Đúng | Datasheet WROOM-1 v1.8, tr. 3 |
 

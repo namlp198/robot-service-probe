@@ -63,4 +63,4 @@ Các số là prescaler / Seg1 / Seg2, SJW bằng Seg2.
 - Sai số clock cho phép ±0.78 %. HSI ±1.47 % (datasheet STM32H755 bảng 46, tr. 137) nên không đạt. Thạch anh khoảng 0.005 %.
 - Trễ vòng transceiver tối đa 180 ns, điểm mẫu data ở 400 ns. Vẫn bật TDC.
 - **SPI tối đa 17 MHz**, dùng 16 MHz (80 MHz / 5).
-- FDCAN1 dùng 37 word Message RAM. FDCAN2 đặt `MessageRAMOffset` từ 37 trở lên; đề xuất 128 để chừa chỗ.
+- FDCAN1 dùng 37 word Message RAM trên SFF, 9 word trên MFF. FDCAN2 đặt `MessageRAMOffset` từ 37 trở lên; đề xuất 128 để chừa chỗ.
